@@ -1,7 +1,7 @@
 {
   "name": "joesaia-com",
-  "type": "module",
   "version": "0.0.1",
+  "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -12,9 +12,12 @@
     "post:new": "node scripts/create-post.mjs",
     "test": "node --test",
     "deploy": "npm run build && wrangler pages deploy dist --project-name joesaia-com --branch main",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "lint": "eslint .",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "astro sync && oxlint --type-aware --deny-warnings && node lint/astro-templates.mjs",
+    "lint:fix": "oxlint --type-aware --fix",
+    "typecheck": "astro sync && tsc --noEmit --runExternalCode -p tsconfig.check.json && tsrs --noEmit --runExternalCode -p tsconfig.check.json",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
     "astro": "astro"
   },
   "dependencies": {
@@ -26,15 +29,13 @@
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.15.0",
-    "eslint-plugin-astro": "^3.2.2",
-    "globals": "^17.14.0",
-    "prettier": "^3.10.1",
-    "prettier-plugin-astro": "^1.1.2",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0",
+    "@astrojs/compiler-rs": "0.5.3",
+    "@astrojs/ts-content-mapper": "0.2.0",
+    "@cloudflare/oxlint-config": "0.2.0",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "tsrs": "7.1.0-beta.tsrs6",
+    "typescript": "7.1.0-beta",
     "wrangler": "^4.168.0"
   }
 }

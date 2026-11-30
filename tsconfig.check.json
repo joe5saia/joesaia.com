@@ -1,0 +1,13 @@
+{
+  // `npm run typecheck` uses this file. The contentMappers entry lets tsc 7.1 type-check
+  // .astro files, which `astro check` used to do. TypeScript runs it only with
+  // --runExternalCode. It stays out of tsconfig.json because oxlint's type-aware
+  // backend (tsrs-lint) has no such flag and rejects a tsconfig that names a mapper.
+  "extends": "./tsconfig.json",
+  "contentMappers": [
+    {
+      "package": "@astrojs/ts-content-mapper",
+      "extensions": [".astro"]
+    }
+  ]
+}

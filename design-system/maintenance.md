@@ -30,7 +30,7 @@ Test representative changes at:
 4. Implement the smallest semantic API. Include default, responsive, focus,
    disabled, reduced-motion, and content-stress states when they apply.
 5. Add the representative states to `Showcase.astro`.
-6. Run `npm test`, `npm run lint`, `npm run format:check`, and `npm run build`.
+6. Run `npm run check` and `npm run build`.
 7. Update `CHANGELOG.md` and the checklist evidence when coverage changes.
 
 ## House rules

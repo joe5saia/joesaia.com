@@ -15,8 +15,15 @@ task test           # Run unit tests (node --test)
 task post TITLE="My Title" SUMMARY="A summary"  # Scaffold a new blog post
 task clean          # Remove build artifacts (dist/, .astro/)
 task deploy         # Build and deploy to Cloudflare Pages
-task lint           # Type-check the project with astro check
+task fmt            # Format with oxfmt (task fmt:check fails on unformatted files)
+task lint           # oxlint, type-aware, warnings fail; plus the Astro template rules
+task lint:fix       # Apply oxlint's automatic fixes
+task typecheck      # astro sync, then tsc 7.1 and tsrs on .ts and .astro files
+task check          # fmt:check, lint, typecheck and test: what CI runs before the build
 ```
+
+- Run `task check` and `task build` before a push.
+- oxlint panics in `oxc_allocator` without `vm.overcommit_memory=1` on a small machine. `.agents/resume` sets it in orbs and the workflow sets it in CI; elsewhere run `sudo sysctl -w vm.overcommit_memory=1`.
 
 ## Project Structure
 
@@ -30,6 +37,7 @@ src/
   layouts/          # BaseLayout.astro, PostLayout.astro
   pages/            # File-based routing (/, /writing/, /projects/, /resume/, /contact/)
   styles/           # global.css with Tailwind v4 (@import "tailwindcss")
+lint/               # Astro lint rules: oxlint JS plugin and template checker
 scripts/
   create-post.mjs   # CLI helper to scaffold new blog posts
 tests/
@@ -100,10 +108,35 @@ Joe writes every post himself. On posts, Amp copy-edits and comments; it does no
 
 - Use Astro components (`.astro`) for all UI
 - Tailwind v4 for styling; no separate CSS files except global.css
-- TypeScript strict mode enabled (`astro/tsconfigs/strict`)
+- TypeScript strict mode enabled (`astro/tsconfigs/strict`), plus `noUnusedLocals` and `noUnusedParameters`
+- Format with oxfmt (`.oxfmtrc.json`); posts in `src/content/writing/` are not formatted, because Joe writes them
 - Keep components minimal; avoid unnecessary abstractions
 - Content in Markdown with YAML frontmatter
 - Unit tests use Node.js built-in test runner (`node:test` + `node:assert/strict`)
+
+## Type checking
+
+- `task typecheck` runs `astro sync` (which writes the gitignored `.astro/` types), then `tsc` and `tsrs` with `-p tsconfig.check.json --runExternalCode`.
+- `typescript` is pinned to `7.1.0-beta`, exactly. TypeScript 7.1 type-checks `.astro` files through the content mapper `@astrojs/ts-content-mapper`, which `tsconfig.check.json` names; `astro check` does not run on TypeScript 7. `--runExternalCode` lets tsc run the mapper from `node_modules`.
+- The mapper is only in `tsconfig.check.json`, not `tsconfig.json`: oxlint's type-aware backend (tsrs-lint) has no `--runExternalCode` and rejects a tsconfig that names a mapper.
+- tsrs is the Rust port of tsc. Both must pass until tsrs is stable; its version follows TypeScript's (`7.1.0-beta.tsrsN`).
+
+## Lint rules
+
+`oxlint.config.ts` spreads `@cloudflare/oxlint-config`, turns on oxlint's correctness (error) and suspicious (warn) categories, and `--deny-warnings` makes each warning fail. Put each exception in `oxlint.config.ts` for a path, with its reason; do not disable a rule in a comment. The rules marked "Temporary during migration" are preset rules the existing code fails; turn each back on with its fixes, one commit per rule.
+
+Astro rules, ported from eslint-plugin-astro's recommended config (tests: `tests/astro-lint-rules.test.mjs`):
+
+- `astro/no-exports-from-components` (`lint/astro-plugin.mjs`): a value export from an `.astro` file other than `getStaticPaths`, `partial` and `prerender`.
+- `astro/no-prerender-export-outside-pages` (`lint/astro-plugin.mjs`): `export const prerender` in an `.astro` file outside `pages/`.
+- `no-restricted-properties`: `Astro.canonicalURL`, `Astro.fetchContent` and `Astro.resolve`, which Astro removed.
+- `no-restricted-imports`: `getEntryBySlug` from `astro:content`, which throws at run time.
+- `lint/astro-templates.mjs`, run by `task lint`, because oxlint gives a JS plugin only the frontmatter and `<script>`s of an `.astro` file:
+  - `missing-client-only-directive-value`: `client:only` without a framework name.
+  - `no-conflict-set-directives`: `set:html` or `set:text` on an element that has children.
+  - `no-unused-define-vars-in-style`: a `define:vars` variable that the `<style>` never reads.
+
+No lint rule sees the template's expressions, so oxlint's `no-unused-vars` misses a frontmatter variable that only the template uses. `noUnusedLocals` in tsc covers it, because tsc sees the template through the mapper.
 
 ## Design Principles
 

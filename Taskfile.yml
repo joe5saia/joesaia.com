@@ -46,7 +46,33 @@ tasks:
     cmds:
       - npm run deploy
 
-  lint:
-    desc: "Type-check the project"
+  fmt:
+    desc: "Format all files with oxfmt"
     cmds:
-      - npx astro check
+      - npm run format
+
+  fmt:check:
+    desc: "Fail if a file is not formatted"
+    cmds:
+      - npm run format:check
+
+  lint:
+    desc: "Lint with oxlint (type-aware, warnings fail) and the Astro template rules"
+    cmds:
+      - npm run lint
+
+  lint:fix:
+    desc: "Apply oxlint's automatic fixes"
+    cmds:
+      - npm run lint:fix
+
+  typecheck:
+    desc: "Type-check .ts and .astro files with tsc 7.1 and tsrs"
+    cmds:
+      - npm run typecheck
+
+  # CI runs the same checks (.github/workflows/deploy-pages.yml, job check).
+  check:
+    desc: "Run format check, lint, type check and unit tests"
+    cmds:
+      - npm run check

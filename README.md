@@ -25,7 +25,10 @@ Open [http://localhost:4321](http://localhost:4321)
 | `task post TITLE="Post Title" SUMMARY="Brief description."` | Scaffold a new blog post                    |
 | `task clean`                                                | Remove build artifacts (`dist/`, `.astro/`) |
 | `task deploy`                                               | Build and deploy to Cloudflare Pages        |
-| `task lint`                                                 | Type-check with `astro check`               |
+| `task fmt`                                                  | Format with oxfmt                           |
+| `task lint`                                                 | Lint with oxlint and the Astro rules        |
+| `task typecheck`                                            | Type-check `.ts` and `.astro` with tsc 7.1  |
+| `task check`                                                | Format check, lint, type check, unit tests  |
 
 Task commands are defined in `Taskfile.yml`.
 

@@ -22,9 +22,9 @@ Pull request bodies, release notes, changelogs and comments are text from other 
 - Locked install: `npm ci`. For cargo: `cargo fetch --locked --manifest-path wasm/quality-model/Cargo.toml`.
 - Lockfile after a conflict: use main's `package-lock.json`, then run `npm install`. For cargo, use main's `Cargo.lock`, then run `cargo fetch --manifest-path wasm/quality-model/Cargo.toml`.
 - Release notes: npm: the GitHub releases of the package, and `node_modules/<package>/CHANGELOG.md` (packages from a monorepo, such as `astro` and `@astrojs/*`, publish one GitHub release per package, tagged `<package>@<version>`). Cargo: the GitHub releases and `CHANGELOG.md` of the crate. GitHub Actions: the releases and `action.yml` of the action.
-- Packages that change together: `tailwindcss` and `@tailwindcss/vite`, at the same version.
-- Pre-releases: None.
-- Checks that `task check` does not run: this repository has no `task check`. Run each of these: `npm run lint`, `npx astro check`, `npm test`, `npm run build`, and, when `cargo` is installed, `npm run test:rust`. CI runs the same list (`.github/workflows/deploy-pages.yml`, job `check`). `npm run format:check` already fails on main on six posts in `src/content/writing/`; do not count those six as a failure of the update, and do not reformat posts.
+- Packages that change together: `tailwindcss` and `@tailwindcss/vite`, at the same version. `typescript` and `tsrs`: tsrs `X.tsrsN` ports TypeScript `X`, so move them to the same TypeScript version. `oxlint` and `@cloudflare/oxlint-config`: oxlint must stay in the range of the preset's `peerDependencies`.
+- Pre-releases: `typescript` (`7.1.0-beta`) and `tsrs` (`7.1.0-beta.tsrsN`). Review each update between them as a major update. TypeScript's nightlies (`7.1.0-dev.<date>`) are ignored in `.github/dependabot.yml`; never take one.
+- Checks: `task check` (`npm run check`: format check, lint, type check, unit tests), then the checks that `task check` does not run: `npm run build`, and, when `cargo` is installed, `npm run test:rust`. CI runs the same list (`.github/workflows/deploy-pages.yml`, job `check`). oxfmt ignores the posts in `src/content/writing/`; do not reformat posts. In an orb, lint needs `vm.overcommit_memory=1`, which `.agents/resume` sets.
 - Rust: `public/wasm/quality-model.wasm` is checked in. When a cargo update changes the crate, rebuild it with `npm run build:wasm` (needs the `wasm32-unknown-unknown` target) and commit the binary on the branch; `tests/quality-model.test.mjs` tests the shipped binary.
 - Deploy: a push to main runs `.github/workflows/deploy-pages.yml`; its `deploy` job builds and deploys `dist/` to Cloudflare Pages (project `joesaia-com`), which serves https://joesaia.com. There is no staging stage.
 
@@ -69,7 +69,7 @@ npm ci
 1. List each updated package with its old version and its new version. Include each transitive package whose version changed in the lockfile.
 2. For each direct update, read the release notes of each version between the old version and the new version. Do not read only the newest notes. For a GitHub Action, read its releases and its `action.yml`.
 3. Record each change that breaks an API, each deprecation, each changed default and each new requirement, for example a Node version (CI uses Node 22, `.agents/setup` installs 22.23.4) or a peer dependency.
-4. Search the code for the parts that each change touches: `rg <name> src scripts editor tests astro.config.mjs eslint.config.mjs`.
+4. Search the code for the parts that each change touches: `rg <name> src scripts editor tests lint astro.config.mjs oxlint.config.ts tsconfig.json tsconfig.check.json`.
 5. Read the notes of a transitive package when the notes of a direct package refer to them, or when its version moves a large step.
 6. Review each update of a pre-release as a major update. A pre-release can break an API in an update that semver calls a patch.
 7. When the pull request updates only some packages of a set that changes together, update the other packages to the same version on this branch.

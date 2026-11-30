@@ -17,6 +17,12 @@ updates:
     # new release reaches the lockfile.
     cooldown:
       default-days: 3
+    ignore:
+      # TypeScript's nightlies (7.1.0-dev.<date>, npm tag `next`) rank above
+      # 7.1.0-beta, the pinned release, and below 7.1.0-rc. Follow the beta, RC
+      # and stable releases only. Move the range along with the next pre-release.
+      - dependency-name: typescript
+        versions: [">7.1.0-beta <7.1.0-rc"]
     groups:
       non-major:
         update-types: [minor, patch]

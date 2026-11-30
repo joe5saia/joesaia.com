@@ -2,6 +2,10 @@
 set -euo pipefail
 
 if [[ "${AMP_ORB:-}" == "1" ]]; then
+  # oxlint's JS plugins (lint/astro-plugin.mjs) reserve several GiB of address
+  # space, and lint panics in oxc_allocator without overcommit on a small orb.
+  # The CI workflow sets the same.
+  sudo sysctl -w vm.overcommit_memory=1 >/dev/null
   printf 'Ensuring declared orb services are available...\n'
   amp orb services ensure
 else

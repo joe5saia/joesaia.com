@@ -25,14 +25,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint
-        run: npm run lint
+      # oxlint reserves several GiB of address space for its JS plugins
+      # (lint/astro-plugin.mjs) and panics without overcommit; .agents/resume
+      # sets the same for orbs.
+      - name: Allow memory overcommit
+        run: sudo sysctl -w vm.overcommit_memory=1
 
-      - name: Type-check
-        run: npx astro check
-
-      - name: Unit tests
-        run: npm test
+      - name: Format, lint, type-check and unit tests
+        run: npm run check
 
       - name: Rust tests
         run: npm run test:rust
