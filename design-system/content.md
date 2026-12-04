@@ -2,9 +2,10 @@
 
 ## Vision
 
-Present Joe Saia as a technically rigorous, wide-ranging engineering and data
-leader who can move between systems, organizations, and ideas. The experience
-should feel considered and specific rather than promotional.
+Present Joe Saia as a technically rigorous, wide-ranging engineering leader who
+can move between systems, organizations, and ideas. The site says who he is in
+one sentence, then shows the writing and the work. It should feel considered and
+specific rather than promotional.
 
 ## Voice
 
@@ -20,10 +21,11 @@ should feel considered and specific rather than promotional.
 
 Use the same term for the same concept.
 
-- **Engineering and data leader** is the primary role description.
-- **Writing** is the article collection. Do not alternate with “blog” in
-  navigation or interface labels.
-- **Résumé** is the page label; use **resume** only in URLs and file names.
+- **Engineering leader and PhD economist** is the primary role description.
+- **blog** is the navigation label for the post collection; **Writing** is its
+  page heading and URL. An entry is a **post**.
+- **Résumé** is the label for the PDF; use **resume** only in URLs and file
+  names.
 - **AI-augmented development** describes tools assisting people. Use
   **autonomous** only when the system actually acts without step-by-step input.
 - **Team** means people with an operating relationship, not an audience or
@@ -33,15 +35,16 @@ Use the same term for the same concept.
 
 ## Interface writing
 
-- Put the action first: “Download PDF,” “Browse writing,” “Write to Joe.”
-- Keep navigation labels to one or two words.
-- Headings use sentence case. Short editorial display headings may end with a
-  period when the punctuation adds cadence.
+- Put the action first: “Email Joe,” “Browse writing,” “Return home.”
+- Navigation labels are one lowercase word.
+- Headings use sentence case in source and have no final period. Page and
+  section headings are uppercase through CSS.
 - Eyebrows are uppercase through CSS; write their source text in sentence case.
 - Link text must describe the destination without relying on an adjacent icon.
 - Dates use an unambiguous abbreviated month: “Aug 27, 2026.”
-- Numerals are appropriate for metrics, timeline indices, and geographic
-  coordinates.
+- Numerals are appropriate for metrics and for the dates in a work history.
+- The game's text may use physics terms without defining them; the rest of the
+  site may not.
 
 ## Microcopy
 
@@ -50,8 +53,8 @@ Use the same term for the same concept.
 - **Error:** identify what happened in plain language and offer a recovery path.
   The 404 page is the reference treatment.
 - **Download:** include the format in the visible label; do not rely on an icon.
-- **External navigation:** a visible destination label is sufficient. The arrow
-  is decorative and should be hidden from assistive technology.
+- **External navigation:** name the destination, such as a host name or “App
+  Store.” Do not add an arrow.
 - **Loading:** preserve the action label, set `aria-busy="true"`, and expose the
   state with assistive text rather than replacing the button with an unlabeled
   spinner.
@@ -68,11 +71,13 @@ second locale.
 
 ## Brand assets
 
-- Wordmark: the text “Joe Saia” in the display stack.
-- Monogram: `public/favicon.svg`; do not recolor or distort it per use.
-- Social card: `public/social-card.png`, 1200 × 630.
-- Photography and article art live with their content under `src/assets/` or
-  `src/content/`.
+- Wordmark: the text “Joe Saia” in the monospace stack, uppercase and tracked.
+- Mark: the pixel ball from Symmetry Breaker, `public/favicon.svg`; do not
+  recolor it, round it, or scale it to a fractional pixel.
+- Social card: `public/social-card.png`, 1200 × 630: the name over the ball on a
+  double-well potential. Its text is centered so a square crop keeps the name.
+- Project screenshots live in `src/assets/projects/`; post art lives with its
+  post under `src/content/writing/`.
 
 Use the private `/brand-assets/` route to review production assets at target
 sizes. New assets need descriptive file names, intrinsic dimensions, useful alt

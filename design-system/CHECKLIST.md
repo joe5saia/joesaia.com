@@ -19,7 +19,7 @@ statuses:
 Not-applicable items are decisions, not hidden backlog. Reassess them when the
 site gains a workflow that needs the component.
 
-Current disposition: **87 complete, 8 deferred, 135 not applicable**.
+Current disposition: **86 complete, 8 deferred, 136 not applicable**.
 
 ## Design language — 10
 
@@ -28,7 +28,7 @@ Current disposition: **87 complete, 8 deferred, 135 not applicable**.
 | ID                     | Item              | Status   | Evidence or decision                                        |
 | ---------------------- | ----------------- | -------- | ----------------------------------------------------------- |
 | `dl-brand-vision`      | Vision            | complete | Product vision in `content.md`.                             |
-| `dl-brand-principles`  | Design principles | complete | Five principles in `README.md`.                             |
+| `dl-brand-principles`  | Design principles | complete | Six principles in `README.md`.                              |
 | `dl-brand-tone`        | Tone of voice     | complete | Voice attributes and examples in `content.md`.              |
 | `dl-brand-terminology` | Terminology       | complete | Canonical role, collection, and AI terms in `content.md`.   |
 | `dl-brand-assets`      | Brand assets      | complete | Asset rules plus the private `/brand-assets/` review route. |
@@ -59,45 +59,45 @@ Current disposition: **87 complete, 8 deferred, 135 not applicable**.
 | ID                      | Item        | Status   | Evidence or decision                                           |
 | ----------------------- | ----------- | -------- | -------------------------------------------------------------- |
 | `df-layout-units`       | Units       | complete | rem/fluid/pixel policy documented.                             |
-| `df-layout-grid`        | Grid        | complete | Twelve-column editorial grid and collapse behavior documented. |
-| `df-layout-breakpoints` | Breakpoints | complete | Content-driven 64rem, 52rem, and 44rem breakpoints.            |
+| `df-layout-grid`        | Grid        | complete | One column; `.row` and the two-column project grid documented. |
+| `df-layout-breakpoints` | Breakpoints | complete | Content-driven 40rem and 32rem breakpoints.                    |
 | `df-layout-spacing`     | Spacing     | complete | Four-pixel token scale in `tokens.css` and visual catalog.     |
 
 ### Typography
 
-| ID                          | Item           | Status   | Evidence or decision                                        |
-| --------------------------- | -------------- | -------- | ----------------------------------------------------------- |
-| `df-typography-mobile`      | Responsiveness | complete | Fluid display scales and mobile specimens.                  |
-| `df-typography-grid`        | Grid relation  | complete | Reading measure and type/layout roles documented.           |
-| `df-typography-readability` | Readability    | complete | 1rem body, 1.65 leading, 43rem measure.                     |
-| `df-typography-performance` | Performance    | complete | Local system stacks avoid font network requests and swaps.  |
-| `df-typography-guidelines`  | Guidelines     | complete | Families, scales, labels, weights, and tracking documented. |
+| ID                          | Item           | Status   | Evidence or decision                                         |
+| --------------------------- | -------------- | -------- | ------------------------------------------------------------ |
+| `df-typography-mobile`      | Responsiveness | complete | Fluid post title; interface type is one size at every width. |
+| `df-typography-grid`        | Grid relation  | complete | Reading measure and type/layout roles documented.            |
+| `df-typography-readability` | Readability    | complete | 1.0625rem prose, 1.75 leading, 41rem measure.                |
+| `df-typography-performance` | Performance    | complete | Self-hosted woff2, `font-display: swap`, one preload.        |
+| `df-typography-guidelines`  | Guidelines     | complete | Families, scales, labels, weights, and tracking documented.  |
 
 ### Elevation
 
-| ID                        | Item              | Status   | Evidence or decision                               |
-| ------------------------- | ----------------- | -------- | -------------------------------------------------- |
-| `df-elevation-shadows`    | Shadows           | complete | Two named shadows; line and surface before shadow. |
-| `df-elevation-background` | Background colors | complete | Canvas, raised, and overlay surface roles.         |
-| `df-elevation-z`          | Z-index           | complete | Five bounded, named z-index levels.                |
+| ID                        | Item              | Status   | Evidence or decision                                    |
+| ------------------------- | ----------------- | -------- | ------------------------------------------------------- |
+| `df-elevation-shadows`    | Shadows           | complete | Decision: no shadows; lines and a surface step instead. |
+| `df-elevation-background` | Background colors | complete | Canvas, raised, and overlay surface roles.              |
+| `df-elevation-z`          | Z-index           | complete | One named level, for the skip link.                     |
 
 ### Motion
 
-| ID                   | Item          | Status   | Evidence or decision                                   |
-| -------------------- | ------------- | -------- | ------------------------------------------------------ |
-| `df-motion-easing`   | Easing        | complete | Standard and emphasized easing tokens.                 |
-| `df-motion-duration` | Duration      | complete | Fast, medium, and ambient duration tokens.             |
-| `df-motion-a11y`     | Accessibility | complete | Global reduced-motion override and component fallback. |
+| ID                   | Item          | Status   | Evidence or decision                                       |
+| -------------------- | ------------- | -------- | ---------------------------------------------------------- |
+| `df-motion-easing`   | Easing        | n/a      | States change at once; the loading cursor steps.           |
+| `df-motion-duration` | Duration      | complete | Two duration tokens: the loading blink and the ball's hop. |
+| `df-motion-a11y`     | Accessibility | complete | Global reduced-motion override and component fallback.     |
 
 ### Iconography
 
 | ID                          | Item               | Status   | Evidence or decision                                       |
 | --------------------------- | ------------------ | -------- | ---------------------------------------------------------- |
 | `df-iconography-a11y`       | Accessibility      | complete | Decorative/informative icon labeling rules.                |
-| `df-iconography-style`      | Style              | complete | Icon-light glyph policy and SVG stroke specification.      |
+| `df-iconography-style`      | Style              | complete | No icon set; pixel-sprite rules for the ball.              |
 | `df-iconography-naming`     | Naming             | complete | Names describe meaning rather than drawing.                |
-| `df-iconography-grid`       | Relation with grid | complete | Custom SVG 24 × 24 grid.                                   |
-| `df-iconography-keywords`   | Keywords           | complete | Search keywords listed for every reserved symbol.          |
+| `df-iconography-grid`       | Relation with grid | complete | The ball is a 7 × 7 sprite; the favicon an 11 × 11 grid.   |
+| `df-iconography-keywords`   | Keywords           | complete | Search keywords listed for both reserved marks.            |
 | `df-iconography-reserved`   | Reserved icons     | complete | Arrow, download, external, and location meanings reserved. |
 | `df-iconography-guidelines` | Guidelines         | complete | Full policy in `foundations.md`.                           |
 
@@ -165,12 +165,12 @@ Implemented by `components/Button.astro` and used by production pages.
 | `c-button-variants`   | Variants           | complete | Three typed variants.                                           |
 | `c-button-sizes`      | Sizes              | complete | Small and medium typed sizes.                                   |
 | `c-button-icon`       | Icon support       | complete | Optional decorative icon slot.                                  |
-| `c-button-hover`      | Hover state        | complete | Color and 2px lift.                                             |
-| `c-button-active`     | Active state       | complete | Lift resolves on active.                                        |
+| `c-button-hover`      | Hover state        | complete | Border and label turn gold; primary lightens.                   |
+| `c-button-active`     | Active state       | n/a      | Hover colors hold while pressed; no separate style.             |
 | `c-button-loading`    | Loading state      | complete | Disabled activation, `aria-busy`, label, reduced-motion loader. |
 | `c-button-disabled`   | Disabled state     | complete | Native disabled or non-navigable anchor state.                  |
 | `c-button-a11y-role`  | Accessibility role | complete | Anchor for navigation; native button for actions.               |
-| `c-button-a11y-focus` | Focus indicator    | complete | Tokenized 3px amber outline.                                    |
+| `c-button-a11y-focus` | Focus indicator    | complete | Tokenized 2px gold outline, offset 3px.                         |
 
 ### Breadcrumbs
 
@@ -199,16 +199,16 @@ No date-selection workflow exists.
 
 ### Card
 
-`src/components/PostCard.astro` is the approved editorial card; generic surface
-cards are not part of the system.
+The project card in `src/pages/projects/index.astro` is the approved card;
+generic surface cards are not part of the system.
 
-| ID                      | Item                  | Status   | Evidence or decision                               |
-| ----------------------- | --------------------- | -------- | -------------------------------------------------- |
-| `c-card-composition`    | Content composition   | complete | Number, metadata, title, summary, and destination. |
-| `c-card-media-sections` | Media sections        | n/a      | Post cards are intentionally text-only.            |
-| `c-card-actions`        | Supplementary actions | complete | Whole-card destination and directional affordance. |
-| `c-card-responsive`     | Responsiveness        | complete | Dedicated small-screen grid.                       |
-| `c-card-groups`         | Card groups           | complete | Archive uses a semantic ordered list.              |
+| ID                      | Item                  | Status   | Evidence or decision                                                  |
+| ----------------------- | --------------------- | -------- | --------------------------------------------------------------------- |
+| `c-card-composition`    | Content composition   | complete | Screenshot, name, type, description, highlights, and links.           |
+| `c-card-media-sections` | Media sections        | complete | Screenshot through Astro's image pipeline, or the name in pixel type. |
+| `c-card-actions`        | Supplementary actions | complete | Text links to the site, App Store, or repository.                     |
+| `c-card-responsive`     | Responsiveness        | complete | One column below 40rem.                                               |
+| `c-card-groups`         | Card groups           | complete | Two-column grid of `article` elements.                                |
 
 ### Carousel
 
@@ -263,11 +263,11 @@ No hidden action or navigation menu exists.
 
 The approved core is an icon-light policy using type glyphs and direct SVG.
 
-| ID                       | Item          | Status   | Evidence or decision                                   |
-| ------------------------ | ------------- | -------- | ------------------------------------------------------ |
-| `c-icon-colors`          | Colors        | complete | Icons inherit `currentColor`.                          |
-| `c-icon-sizes`           | Sizes         | complete | Type glyphs use em; SVG uses a 24 × 24 view box.       |
-| `c-icon-a11y-decoration` | Interactivity | complete | Decorative icons are hidden; informative SVG is named. |
+| ID                       | Item          | Status   | Evidence or decision                                                 |
+| ------------------------ | ------------- | -------- | -------------------------------------------------------------------- |
+| `c-icon-colors`          | Colors        | complete | Icons inherit `currentColor`.                                        |
+| `c-icon-sizes`           | Sizes         | complete | Glyphs use em; the ball is 14px, two screen pixels per sprite pixel. |
+| `c-icon-a11y-decoration` | Interactivity | complete | Decorative icons are hidden; informative SVG is named.               |
 
 ### Image
 
@@ -286,7 +286,7 @@ Links use native anchors and context-specific composition.
 
 | ID                        | Item               | Status   | Evidence or decision                                          |
 | ------------------------- | ------------------ | -------- | ------------------------------------------------------------- |
-| `c-link-icon`             | Icon support       | complete | Reserved directional glyphs accompany descriptive text.       |
+| `c-link-icon`             | Icon support       | complete | The `<` back glyph accompanies descriptive text.              |
 | `c-link-colors`           | Colors             | complete | Body, navigation, and action link colors use semantic tokens. |
 | `c-link-disabled`         | Disabled state     | n/a      | A link without navigation is not presented as a link.         |
 | `c-link-font-inheritance` | Font inheritance   | complete | Anchors inherit surrounding type by default.                  |

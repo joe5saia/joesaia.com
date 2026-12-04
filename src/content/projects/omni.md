@@ -8,7 +8,6 @@ highlights:
   - "A podcast library with RSS import, bounded Wi-Fi downloads, saved playback position and speed, background audio, and lock-screen controls."
   - "Official National Weather Service forecasts, alerts, and forecast discussions, with independent refreshes and cached data when a request fails."
 portfolio:
-  order: 4
   summary: "Capture a thought. Keep your day moving."
   engineering: "Keep the local replica small, portable, and crash-safe. A Swift actor owns one versioned file containing confirmed state and pending operations. Prepared mutation bytes persist before transmission, so interrupted requests can retry without duplicating work."
   layers:

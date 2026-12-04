@@ -1,165 +1,193 @@
 ---
+import { BALL } from "../game/ball.ts";
+
+interface Props {
+  /** The id of the panel the pixel ball opens: the game, on the home page. */
+  gamePanel?: string;
+}
+
+const { gamePanel } = Astro.props;
+
 const navItems = [
-  { href: "/", label: "About" },
-  { href: "/projects/", label: "Portfolio" },
-  { href: "/writing/", label: "Writing" },
-  { href: "/resume/", label: "Résumé" },
-  { href: "/contact/", label: "Contact" },
+  { href: "/", label: "home" },
+  { href: "/projects/", label: "projects" },
+  { href: "/writing/", label: "blog" },
+  { href: "/about/", label: "about" },
 ];
 
 const currentPath = Astro.url.pathname;
 const isCurrent = (href: string) =>
   href === "/" ? currentPath === href : currentPath.startsWith(href);
+
+// On the home page the ball is a button that opens the game. Elsewhere it is
+// decoration.
+const Tag = gamePanel ? "button" : "span";
+const ballProps = gamePanel
+  ? ({
+      type: "button",
+      "aria-expanded": "false",
+      "aria-controls": gamePanel,
+      "aria-label": "Play Symmetry Breaker, a small physics game",
+      "data-game-toggle": true,
+    } as const)
+  : ({ "aria-hidden": "true" } as const);
+
+const pixels = BALL.flatMap((row, y) =>
+  Array.from(row, (pixel, x) => ({ x, y, pixel })).filter(
+    ({ pixel }) => pixel !== ".",
+  ),
+);
 ---
 
 <header class="site-header">
-  <nav class="header-inner" aria-label="Primary">
-    <a class="wordmark" href="/" aria-label="Joe Saia, home">
-      <span class="wordmark-name">Joe Saia</span>
-    </a>
-
-    <ul class="header-nav">
-      {navItems.map((item) => (
-        <li>
-          <a
-            href={item.href}
-            aria-current={isCurrent(item.href) ? "page" : undefined}
-          >
-            {item.label}
-          </a>
-        </li>
+  <Tag class="ball" {...ballProps}>
+    <svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">
+      {pixels.map(({ x, y, pixel }) => (
+        <rect
+          x={x}
+          y={y}
+          width="1"
+          height="1"
+          class:list={[pixel === "H" && "shine"]}
+        />
       ))}
-    </ul>
+    </svg>
+  </Tag>
+  <a class="wordmark" href="/">
+    Joe Saia
+  </a>
+  <nav aria-label="Primary">
+    {navItems.map((item) => (
+      <a
+        href={item.href}
+        aria-current={isCurrent(item.href) ? "page" : undefined}
+      >
+        {item.label}
+      </a>
+    ))}
   </nav>
 </header>
 
+<script>
+  // The ball opens and closes the game. /#play opens it on arrival.
+  const button = document.querySelector<HTMLElement>("[data-game-toggle]");
+  const panel = document.getElementById(
+    button?.getAttribute("aria-controls") ?? "",
+  );
+  if (button && panel) {
+    const toggle = () => {
+      panel.hidden = !panel.hidden;
+      button.setAttribute("aria-expanded", String(!panel.hidden));
+    };
+    button.addEventListener("click", toggle);
+    if (location.hash === "#play") toggle();
+  }
+</script>
+
 <style>
   .site-header {
-    position: sticky;
-    z-index: 50;
-    top: 0;
-    border-bottom: 1px solid var(--line);
-    background: rgba(7, 13, 16, 0.82);
-    backdrop-filter: blur(16px);
+    display: flex;
+    margin-bottom: var(--space-7);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
   }
 
-  .header-inner {
-    display: flex;
-    width: min(100%, var(--page-width));
-    min-height: 5rem;
-    margin: 0 auto;
-    padding: 0 var(--gutter);
-    align-items: center;
-    justify-content: space-between;
-    gap: clamp(2rem, 5vw, 5rem);
+  /* The ball is 14px; its padding makes the button 24px to hit. */
+  .ball {
+    display: inline-flex;
+    margin: -5px;
+    padding: 5px;
+    border: 0;
+    background: none;
+    color: var(--color-accent);
+    line-height: 0;
+  }
+
+  button.ball {
+    cursor: pointer;
+  }
+
+  /* The padding already sets the outline off from the ball. */
+  button.ball:focus-visible {
+    outline-offset: 0;
+  }
+
+  .ball svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+  }
+
+  .ball .shine {
+    fill: var(--color-text-primary);
+  }
+
+  /* Until the game is open, the ball hops every few seconds: a hint that it
+     can be pressed. Each frame moves it one sprite pixel, which is 2px. */
+  button.ball[aria-expanded="false"] svg {
+    animation: ball-hop var(--duration-hop) step-end 1s infinite;
+  }
+
+  /* Under a pointer the ball brightens and lifts; a press sets it down. */
+  @media (hover: hover) {
+    button.ball:hover {
+      color: var(--color-accent-hover);
+    }
+
+    button.ball:hover svg {
+      transform: translateY(-2px);
+      animation: none;
+    }
+
+    button.ball:active svg {
+      transform: none;
+    }
+  }
+
+  @keyframes ball-hop {
+    0%,
+    12%,
+    100% {
+      transform: none;
+    }
+
+    3%,
+    9% {
+      transform: translateY(-2px);
+    }
+
+    6% {
+      transform: translateY(-4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button.ball[aria-expanded="false"] svg {
+      animation: none;
+    }
   }
 
   .wordmark {
-    display: inline-flex;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .wordmark-name {
-    color: var(--bone);
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    letter-spacing: -0.02em;
-  }
-
-  .header-nav {
-    display: flex;
-    margin: 0;
-    padding: 0;
-    align-items: center;
-    justify-content: flex-end;
-    gap: clamp(1rem, 2.4vw, 2.25rem);
-    list-style: none;
-  }
-
-  .header-nav a {
-    position: relative;
-    display: block;
-    padding: 0.55rem 0;
-    color: var(--mist);
-    font-size: 0.69rem;
-    font-weight: 650;
-    letter-spacing: 0.11em;
+    margin-right: auto;
+    font-weight: 500;
+    letter-spacing: var(--tracking-heading);
     text-decoration: none;
     text-transform: uppercase;
-    transition: color 160ms ease;
   }
 
-  .header-nav a::after {
-    position: absolute;
-    right: 0;
-    bottom: 0.25rem;
-    left: 0;
-    height: 1px;
-    background: var(--amber);
-    content: "";
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 180ms ease;
+  nav {
+    display: flex;
+    gap: var(--space-5);
   }
 
-  .header-nav a:hover,
-  .header-nav a[aria-current="page"] {
-    color: var(--bone);
+  nav a {
+    color: var(--color-text-muted);
+    text-decoration: none;
   }
 
-  .header-nav a:hover::after,
-  .header-nav a[aria-current="page"]::after {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-
-  .header-nav li:last-child a {
-    border: 1px solid rgba(212, 122, 59, 0.48);
-    padding: 0.65rem 0.85rem;
-    color: var(--bone);
-  }
-
-  .header-nav li:last-child a::after {
-    display: none;
-  }
-
-  .header-nav li:last-child a:hover,
-  .header-nav li:last-child a[aria-current="page"] {
-    border-color: var(--amber);
-    color: var(--amber);
-  }
-
-  @media (max-width: 52rem) {
-    .header-inner {
-      min-height: auto;
-      padding-top: 1rem;
-      padding-bottom: 0.7rem;
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 0.8rem;
-    }
-
-    .header-nav {
-      width: 100%;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .header-nav a {
-      padding: 0.45rem 0;
-      font-size: 0.59rem;
-      letter-spacing: 0.07em;
-    }
-
-    .header-nav li:last-child a {
-      padding: 0.45rem 0.55rem;
-    }
-  }
-
-  @media (max-width: 28rem) {
-    .header-nav a {
-      font-size: 0.55rem;
-    }
+  nav a:hover,
+  nav a[aria-current] {
+    color: var(--color-text-primary);
   }
 </style>

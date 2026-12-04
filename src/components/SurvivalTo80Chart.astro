@@ -21,17 +21,18 @@ interface ChartVariant {
   yTicks: number[];
 }
 
+// Oldest cohort to newest: muted text to the accent's hover color, in ten steps.
 const palette = [
-  "#747985",
-  "#858085",
-  "#968477",
-  "#a78a6c",
-  "#b38c61",
-  "#bf8d56",
-  "#c78c4e",
-  "#d49a5a",
-  "#e0aa6a",
-  "#edbd80",
+  "#8a8aa8",
+  "#97929e",
+  "#a49a93",
+  "#b1a289",
+  "#beaa7e",
+  "#cbb274",
+  "#d8ba69",
+  "#e5c25f",
+  "#f2ca54",
+  "#ffd24a",
 ];
 
 const series: CohortSeries[] = chartData.series;
@@ -80,12 +81,12 @@ function createPath(probabilities: number[], chart: ChartVariant): string {
 }
 ---
 
-<figure class="not-prose my-12 border-y border-border bg-surface-raised/40 py-6 sm:py-8">
+<figure class="not-prose my-12 border-y border-border py-6 sm:py-8">
   <figcaption>
     <p class="mb-2 text-[0.6rem] font-bold uppercase tracking-[0.18em] text-accent">
       Data study
     </p>
-    <h2 class="font-serif text-2xl font-normal text-text-heading sm:text-3xl">
+    <h2 class="font-display text-2xl font-normal text-text-heading sm:text-3xl">
       A first ruler: the odds of reaching age 80
     </h2>
     <p class="mt-2 text-sm leading-relaxed text-text-secondary">
@@ -221,7 +222,7 @@ function createPath(probabilities: number[], chart: ChartVariant): string {
     <p>
       Source:{" "}
       <a
-        class="text-accent underline decoration-accent/40 underline-offset-2 hover:text-accent-hover"
+        class="text-accent underline underline-offset-2 hover:text-accent-hover"
         href="https://www.ssa.gov/OACT/Downloadables/CY/index.html"
       >
         2026 Social Security Trustees cohort life tables

@@ -11,13 +11,13 @@ site.
 
 Support the current and previous major versions of Chrome, Safari, Firefox, and
 Edge, including mobile Safari and Chrome for Android. Pages must remain readable
-when optional enhancement APIs such as `backdrop-filter` are unavailable.
+without JavaScript; only the game and the interactive charts need it.
 
 Test representative changes at:
 
 - 320px: minimum reflow and long-word stress.
-- 768px: tablet/intermediate layout.
-- 1440px: wide editorial composition.
+- 640px: either side of the 40rem breakpoint.
+- 1280px: the full column.
 - Keyboard only: focus order, visibility, and activation.
 - Reduced motion: no essential information depends on animation.
 
@@ -78,7 +78,7 @@ Small implementation details belong in the pull request, not an ADR.
 - Add responsive image density variants when authored photography appears on a
   public page.
 - Add archive pagination when article volume makes a single index unwieldy.
-- Add form primitives only if the contact flow moves beyond email links.
+- Add form primitives only if contact moves beyond an email link.
 
 ### Not planned
 

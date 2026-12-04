@@ -1,19 +1,14 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
-import { getCollection } from "astro:content";
+import { getPosts } from "../lib/posts.ts";
 
 export async function GET(context: APIContext) {
-  const posts = (
-    await getCollection(
-      "writing",
-      ({ data }) => import.meta.env.DEV || !data.draft,
-    )
-  ).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const posts = await getPosts();
 
   return rss({
     title: "Joe Saia — Writing",
     description:
-      "Musings on data engineering, analytics, leadership, and technology.",
+      "Posts on software delivery with coding agents, engineering leadership, and AI.",
     site: context.site!,
     items: posts.map((post) => ({
       title: post.data.title,

@@ -1,0 +1,157 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../../design-system/components/Button.astro";
+import Eyebrow from "../../../design-system/components/Eyebrow.astro";
+
+const history = [
+  {
+    dates: "2026–now",
+    place: "Unhistoric Acts Foundation",
+    role: "President and founder. A 501(c)(3) civic software foundation that builds Town Crier.",
+  },
+  {
+    dates: "now",
+    place: "SaiaAI",
+    role: "Websites, AI consulting, and automation for small businesses.",
+  },
+  {
+    dates: "2024–2026",
+    place: "Rhythm Management Group",
+    role: "Head of Engineering. Led a 26-person organization across engineering, data, QA, and IT.",
+  },
+  {
+    dates: "2021–2024",
+    place: "Perry Health",
+    role: "Data scientist, then Senior Manager of Data & Engineering.",
+  },
+  {
+    dates: "2021",
+    place: "Revelio Labs",
+    role: "Machine learning engineer.",
+  },
+  {
+    dates: "2016–2021",
+    place: "Columbia University",
+    role: "PhD in economics.",
+  },
+  {
+    dates: "2014–2016",
+    place: "Federal Reserve Board",
+    role: "Senior research assistant.",
+  },
+];
+---
+
+<BaseLayout
+  title="About — Joe Saia"
+  description="What Joe Saia likes to work on, and where he has worked: Unhistoric Acts Foundation, Rhythm Management Group, Perry Health, Revelio Labs, Columbia, and the Federal Reserve Board."
+>
+  <h1 class="heading">About</h1>
+
+  <section class="row" aria-labelledby="interests">
+    <Eyebrow as="h2" id="interests">
+      Interests
+    </Eyebrow>
+    <p>
+      Economics taught me to make assumptions explicit and separate signal from
+      noise. Engineering taught me that a correct model only matters if it can
+      survive contact with a real product, organization, and user. The work I
+      enjoy most sits at those boundaries: technically difficult, operationally
+      important, and too ambiguous for any one discipline to solve alone.
+    </p>
+  </section>
+
+  <section class="row" aria-labelledby="background">
+    <Eyebrow as="h2" id="background">
+      Background
+    </Eyebrow>
+    <p>
+      I have 15 years of software and data experience across startups,
+      healthtech, AI, and the public sector, as well as a PhD in economics. I
+      studied physics and economics at Rensselaer, started as a data engineer at
+      the Federal Reserve, and went deep on Bayesian methods and causal
+      inference at Columbia. Since then I have built data pipelines at Revelio
+      Labs, grown from an individual contributor into a leader at Perry Health,
+      and led a 26-person engineering organization at Rhythm Management Group. I
+      now run Unhistoric Acts Foundation, which builds Town Crier.
+    </p>
+  </section>
+
+  <section class="row" aria-labelledby="work">
+    <Eyebrow as="h2" id="work">
+      Work
+    </Eyebrow>
+    <ol class="history">
+      {history.map((entry) => (
+        <li>
+          <span class="dates">{entry.dates}</span>
+          <div>
+            <h3>{entry.place}</h3>
+            <p>{entry.role}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="row" aria-labelledby="contact">
+    <Eyebrow as="h2" id="contact">
+      Contact
+    </Eyebrow>
+    <div class="actions">
+      <Button href="mailto:joe5saia@gmail.com" variant="primary">
+        Email Joe
+      </Button>
+      <Button href="/joe_saia_resume.pdf" download>
+        Résumé (PDF)
+      </Button>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .row > p {
+    max-width: 62ch;
+  }
+
+  .history {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .history li {
+    display: grid;
+    padding: var(--space-3) 0;
+    border-bottom: var(--line-width) solid var(--color-border);
+    grid-template-columns: 9ch minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .history li:first-child {
+    padding-top: 0;
+  }
+
+  .history li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .dates {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    line-height: 1.95;
+    white-space: nowrap;
+  }
+
+  .history p {
+    color: var(--color-text-secondary);
+    font-size: var(--text-small);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

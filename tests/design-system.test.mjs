@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import test from "node:test";
 
 const checklistPath = new URL("../design-system/CHECKLIST.md", import.meta.url);
@@ -48,12 +48,13 @@ test("design tokens expose the documented semantic foundations", async () => {
     "--color-surface",
     "--color-text-primary",
     "--color-accent-hover",
+    "--color-signal",
     "--font-display",
+    "--font-pixel",
     "--space-4",
     "--page-width",
-    "--shadow-header",
-    "--z-header",
-    "--duration-fast",
+    "--z-skip-link",
+    "--duration-blink",
     "--focus-color",
   ];
 
@@ -63,12 +64,45 @@ test("design tokens expose the documented semantic foundations", async () => {
 });
 
 test("production styles consume the design-system token source", async () => {
-  const [globalStyles, homepage] = await Promise.all([
+  const [globalStyles, layout] = await Promise.all([
     readFile(new URL("../src/styles/global.css", import.meta.url), "utf8"),
-    readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8"),
+    readFile(
+      new URL("../src/layouts/BaseLayout.astro", import.meta.url),
+      "utf8",
+    ),
   ]);
 
   assert.match(globalStyles, /design-system\/tokens\.css/);
-  assert.match(homepage, /design-system\/tokens\.css/);
+  assert.match(layout, /styles\/global\.css/);
   assert.doesNotMatch(globalStyles, /\.theme-(?:button|tag)\b/);
+});
+
+// A removed token leaves `var(--it)` resolving to nothing, which no type check
+// or lint rule reports.
+test("styles use only tokens that tokens.css defines", async () => {
+  const defined = new Set(
+    (await readFile(tokensPath, "utf8")).match(/--[\w-]+(?=:)/g),
+  );
+  const roots = ["../src/", "../design-system/", "../editor/"];
+  const undefinedTokens = [];
+
+  for (const root of roots) {
+    const directory = new URL(root, import.meta.url);
+    const names = await readdir(directory, { recursive: true });
+    for (const name of names.filter((file) =>
+      /\.(?:astro|css|html)$/.test(file),
+    )) {
+      const source = await readFile(new URL(name, directory), "utf8");
+      // A file may define its own properties, in CSS or in a style attribute.
+      const local = new Set(source.match(/--[\w-]+(?=\s*:)/g));
+      for (const [, token] of source.matchAll(/var\((--[\w-]+)/g)) {
+        // Tailwind defines its own --tw- properties.
+        if (defined.has(token) || local.has(token) || token.startsWith("--tw-"))
+          continue;
+        undefinedTokens.push(`${root.slice(3)}${name}: ${token}`);
+      }
+    }
+  }
+
+  assert.deepEqual(undefinedTokens, []);
 });

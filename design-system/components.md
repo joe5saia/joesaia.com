@@ -10,11 +10,13 @@ needs the pattern or when it removes meaningful duplication.
 | -------------- | ---------------------------------------- | ---------------- | ---------------------------------------------------------------- |
 | Button         | `design-system/components/Button.astro`  | Stable           | Navigation and actions in primary, secondary, and quiet variants |
 | Badge          | `design-system/components/Badge.astro`   | Stable           | Compact article metadata and tags                                |
-| Eyebrow        | `design-system/components/Eyebrow.astro` | Stable           | Section index and category label                                 |
+| Eyebrow        | `design-system/components/Eyebrow.astro` | Stable           | Section label in pixel type                                      |
 | Divider        | `design-system/components/Divider.astro` | Stable           | Horizontal or vertical structural separation                     |
-| Header         | `src/components/Header.astro`            | Site composition | Primary navigation and wordmark                                  |
-| Footer         | `src/components/Footer.astro`            | Site composition | Secondary navigation and ownership                               |
-| Post card      | `src/components/PostCard.astro`          | Site composition | Responsive article summary row                                   |
+| Header         | `src/components/Header.astro`            | Site composition | Pixel ball, wordmark, and primary navigation                     |
+| Footer         | `src/components/Footer.astro`            | Site composition | Links elsewhere: GitHub, LinkedIn, RSS, email                    |
+| Post list      | `src/components/PostList.astro`          | Site composition | Dates and titles of posts, one per line                          |
+| Field game     | `src/components/FieldGame.astro`         | Site composition | Symmetry Breaker, behind the ball on the home page               |
+| Quality layers | `src/components/QualityLayers.astro`     | Content-specific | Interactive defect-rate model for one post                       |
 | Survival chart | `src/components/SurvivalTo80Chart.astro` | Content-specific | Accessible data visualization with text/table equivalent         |
 
 ## Button
@@ -36,11 +38,8 @@ button otherwise.
 | `ariaLabel`     | `string`                        | —           | Use only when the visible label is insufficient     |
 
 ```astro
-<Button href="/writing/" variant="primary">
-  Browse writing
-  <span slot="icon" aria-hidden="true">
-    →
-  </span>
+<Button href="mailto:joe5saia@gmail.com" variant="primary">
+  Email Joe
 </Button>
 
 <Button type="submit" loading={isSaving}>
@@ -68,11 +67,22 @@ button or link rather than expanding Badge's contract.
 
 ## Eyebrow
 
-**Anatomy:** optional index → text label. Use the `index` prop for an ordered page
-section. Source copy remains sentence case; visual uppercase is CSS only.
+**Anatomy:** a text label in pixel type and the signal color. Source copy remains
+sentence case; visual uppercase is CSS only. Keep it to one or two words: pixel
+type is hard to read in a sentence.
+
+| Property | Type                    | Default | Notes                                 |
+| -------- | ----------------------- | ------- | ------------------------------------- |
+| `as`     | `p \| span \| h2 \| h3` | `p`     | Use a heading when it names a section |
+| `id`     | `string`                | —       | For `aria-labelledby`                 |
 
 ```astro
-<Eyebrow index="03">Field notes</Eyebrow>
+<section class="row" aria-labelledby="work">
+  <Eyebrow as="h2" id="work">
+    Work
+  </Eyebrow>
+  …
+</section>
 ```
 
 ## Divider
@@ -83,11 +93,14 @@ structure that is not already represented by native sectioning elements. Use
 
 ## Composition examples
 
-- Page introduction: Eyebrow + display `h1` + secondary lead copy.
+- Page introduction: an `h1` with `.heading`, then optional `.copy`.
+- Labeled section: `.row` with an Eyebrow heading on the left and content on the
+  right, as on the About page.
 - Decision group: one primary Button + zero or more secondary Buttons.
-- Writing archive: ordered list + PostCard rows; the list supplies group
-  semantics and cards keep the entire linked title/summary target together.
-- Article metadata: Badge list inside a semantic list when there are multiple
+- Post archive: PostList; the list supplies group semantics.
+- Project card: screenshot, name, type, description, highlights, and text links.
+  It lives in `src/pages/projects/index.astro` because no other page uses it.
+- Post metadata: Badge list inside a semantic list when there are multiple
   tags.
 
 The private `/design-system/` route is the supported visual sandbox for tokens,

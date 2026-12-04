@@ -18,23 +18,30 @@ const writing = defineCollection({
 
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
-  schema: z.object({
-    name: z.string(),
-    type: z.string(),
-    stack: z.array(z.string()),
-    repo: z.url().optional(),
-    website: z.url().optional(),
-    highlights: z.array(z.string()),
-    portfolio: z
-      .object({
-        order: z.number().int().positive(),
-        summary: z.string(),
-        engineering: z.string(),
-        layers: z.array(z.object({ name: z.string(), tools: z.string() })),
-        evidence: z.object({ label: z.string(), url: z.url() }).optional(),
-      })
-      .optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      type: z.string(),
+      stack: z.array(z.string()),
+      repo: z.url().optional(),
+      website: z.url().optional(),
+      appStore: z.url().optional(),
+      highlights: z.array(z.string()),
+      /** Position on the projects page. Entries without it are not listed. */
+      order: z.number().int().positive().optional(),
+      /** A screenshot for the projects page, with its alt text. */
+      image: image().optional(),
+      imageAlt: z.string().optional(),
+      // Case-study copy from the previous projects page. No page shows it now.
+      portfolio: z
+        .object({
+          summary: z.string(),
+          engineering: z.string(),
+          layers: z.array(z.object({ name: z.string(), tools: z.string() })),
+          evidence: z.object({ label: z.string(), url: z.url() }).optional(),
+        })
+        .optional(),
+    }),
 });
 
 export const collections = { writing, projects };

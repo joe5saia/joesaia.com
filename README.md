@@ -1,6 +1,6 @@
 # Joe Saia — Portfolio & Blog
 
-Personal portfolio site showcasing data engineering and analytics leadership experience, with a lightweight blog.
+Joe Saia's personal site: a one-line pitch, a blog, projects, and a short About page, in one monospace column. A small physics game, Symmetry Breaker, sits behind the pixel ball next to the name on the home page, and the site takes its colors from it.
 
 Built with [Astro](https://astro.build) and [Tailwind CSS v4](https://tailwindcss.com). Deploys to [Cloudflare Pages](https://pages.cloudflare.com).
 
@@ -35,20 +35,23 @@ Task commands are defined in `Taskfile.yml`.
 ## Project Structure
 
 ```
+design-system/      # Tokens, primitives (Button, Badge, Eyebrow, Divider), and their docs
 src/
-  components/       # Header, Footer, PostCard, ProofBar
+  assets/           # Project screenshots
+  components/       # Header, Footer, PostList, FieldGame, and two post charts
   content/
-    config.ts       # Content collection schemas (writing, projects)
     writing/        # Blog posts (Markdown, YYYY-MM-DD-slug.md)
-    projects/       # Archived project entries (not exposed as a route)
+    projects/       # Project entries; one with an `order` is listed on /projects/
+  content.config.ts # Content collection schemas (writing, projects)
+  game/             # Symmetry Breaker: stages and physics, the <field-game> element, sound
   layouts/          # BaseLayout, PostLayout
-  pages/            # Routes: /, /writing/, /resume/, /contact/
-  styles/           # global.css (Tailwind v4)
+  lib/              # posts.ts: published posts and date formatting
+  pages/            # Routes: /, /writing/, /projects/, /about/
+  styles/           # global.css (Tailwind v4, fonts, base styles)
 scripts/
   create-post.mjs   # CLI helper to scaffold new blog posts
-tests/
-  create-post.test.mjs  # Unit tests for the create-post script
-public/             # Static assets (resume PDF, favicon.svg, robots.txt)
+tests/              # Unit tests (node --test)
+public/             # Fonts, resume PDF, favicon.svg, social card, _redirects, robots.txt
 ```
 
 ## Adding Content

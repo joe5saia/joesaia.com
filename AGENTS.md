@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Static portfolio site with blog, built with [Astro](https://astro.build) and [Tailwind CSS v4](https://tailwindcss.com). Deploys to Cloudflare Pages.
+Static portfolio site with blog, built with [Astro](https://astro.build) and [Tailwind CSS v4](https://tailwindcss.com). Deploys to Cloudflare Pages. A small physics game, Symmetry Breaker, opens from the pixel ball in the home page's header; the site's palette is the game's.
 
 ## Commands
 
@@ -28,22 +28,28 @@ task check          # fmt:check, lint, typecheck and test: what CI runs before t
 ## Project Structure
 
 ```
+design-system/      # tokens.css, primitives (Button, Badge, Eyebrow, Divider), docs, Showcase.astro
 src/
-  components/       # Reusable Astro components (Header, Footer, PostCard, ProjectCard, ProofBar)
+  assets/projects/  # Project screenshots
+  components/       # Header, Footer, PostList, FieldGame, QualityLayers, SurvivalTo80Chart
   content/
-    config.ts       # Content collection schemas (writing, projects)
     writing/        # Blog posts as Markdown (YYYY-MM-DD-slug.md)
     projects/       # Project entries as Markdown
+  content.config.ts # Content collection schemas (writing, projects)
+  game/             # Symmetry Breaker: stages.ts (physics, no DOM), field-game.ts, sound.ts, ball.ts
   layouts/          # BaseLayout.astro, PostLayout.astro
-  pages/            # File-based routing (/, /writing/, /projects/, /resume/, /contact/)
+  lib/posts.ts      # getPosts (published, newest first) and formatDate
+  pages/            # File-based routing (/, /writing/, /projects/, /about/; private /design-system/, /brand-assets/)
   styles/           # global.css with Tailwind v4 (@import "tailwindcss")
 lint/               # Astro lint rules: oxlint JS plugin and template checker
 scripts/
   create-post.mjs   # CLI helper to scaffold new blog posts
-tests/
-  create-post.test.mjs  # Unit tests for the create-post script
-public/             # Static assets (resume PDF, favicon.svg, robots.txt)
+tests/              # node:test unit tests: game physics, design tokens, lint rules, editor, create-post
+public/             # Static assets (fonts, resume PDF, favicon.svg, social-card.png, _redirects, robots.txt)
 ```
+
+- `/resume/` and `/contact/` redirect to `/about/` through `public/_redirects`.
+- `public/social-card.png` is a screenshot of `design-system/social-card.html`, which says how to render it.
 
 ## Content Collections
 
@@ -68,9 +74,16 @@ Frontmatter schema:
 name: string (required)
 type: string (required)
 stack: string[] (required)
-repo: url (required)
 highlights: string[] (required)
+order: number (optional; position on /projects/, and an entry without it is not listed)
+image: path (optional; a screenshot in src/assets/projects/)
+imageAlt: string (optional)
+website: url (optional)
+appStore: url (optional)
+repo: url (optional)
 ```
+
+The Markdown body is the card's description.
 
 ## Blog Editor and Draft Review
 
@@ -140,7 +153,10 @@ No lint rule sees the template's expressions, so oxlint's `no-unused-vars` misse
 
 ## Design Principles
 
-- "Quiet luxury": typography-led, restrained palette, generous whitespace
-- Max content width: ~780px for readability
+`design-system/` is the source of truth; read `foundations.md` before a visual change.
+
+- The palette is the game's, and every color is flat: no gradients, shadows, transparency, or rounded corners
+- One monospace column, 48.75rem wide (`--page-width`), for every page; post prose is IBM Plex Sans within 41rem
+- Gold (`--color-accent`) for links, focus, and the one primary action; green pixel type (`Eyebrow`) for section labels
 - Mobile-first responsive design
 - WCAG-friendly contrast and semantic HTML

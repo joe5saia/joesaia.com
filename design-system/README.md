@@ -1,9 +1,9 @@
 # Joe Saia design system
 
-The production design language for [joesaia.com](https://joesaia.com): dark,
-editorial, precise, and quietly technical. The system turns the site's existing
-visual language into reusable tokens, components, content rules, and maintenance
-practices without introducing a second brand.
+The production design language for [joesaia.com](https://joesaia.com): one
+monospace column in the flat colors of Symmetry Breaker, the game behind the
+pixel ball on the home page. The system holds the site's tokens, components,
+content rules, and maintenance practices.
 
 ## Start here
 
@@ -36,21 +36,26 @@ design-system/
 
 ## Principles
 
-### Editorial before ornamental
+### The game sets the palette
 
-Typography, pacing, and structure do most of the visual work. Decoration should
-clarify hierarchy or reinforce the current motif; it should not compete with the
-content.
+Every color comes from Symmetry Breaker: its sky, ground, stars, ball, and flag.
+A color the game does not have needs a reason to exist.
 
-### Warmth inside rigor
+### Flat
 
-Ink surfaces and precise grids establish rigor. Bone text, copper accents, serif
-display type, and restrained ambient movement keep the experience human.
+No gradients, shadows, transparency, or rounded corners. Hierarchy comes from
+type, spacing, a surface step, and one-pixel lines.
+
+### One column
+
+Every page sits in the same 48.75rem column, with the same header and footer.
+A page that needs more width needs less content.
 
 ### One signal at a time
 
-Copper identifies structure. Amber identifies interaction or emphasis. Do not
-introduce another accent color to solve a local problem.
+Gold identifies what the reader can act on: links, focus, and the one primary
+action. Green labels sections. Do not introduce another accent color to solve a
+local problem.
 
 ### Native semantics first
 
@@ -65,29 +70,28 @@ inventory is audited, but irrelevant components are explicitly marked `n/a`.
 
 ## Using tokens
 
-`src/styles/global.css` imports `tokens.css`, so every Astro page using
-`BaseLayout` receives the system. The standalone homepage imports it directly.
+`src/styles/global.css` imports `tokens.css`, and `BaseLayout` imports
+`global.css`, so every page receives the system.
 
 ```css
 .example {
   border: var(--line-width) solid var(--color-border);
   color: var(--color-text-secondary);
   font-family: var(--font-body);
-  transition: color var(--duration-fast) var(--ease-standard);
 }
 
 .example:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-accent);
 }
 ```
 
-Prefer semantic names such as `--color-text-secondary`. The short names
-(`--mist`, `--copper`, and similar) are compatibility aliases for existing site
-styles and should not be used by new design-system components.
+Use the semantic names such as `--color-text-secondary`. The `--ds-*` values in
+the first block of `tokens.css` are private inputs for the semantic tokens and
+for Tailwind's theme.
 
 ## Status
 
-Version: **1.0.0**  
+Version: **2.0.0**  
 Owner: **Joe Saia**  
 Support: repository issues and pull-request discussion  
 Target: current and previous major versions of Chrome, Safari, Firefox, and Edge

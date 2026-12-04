@@ -1,15 +1,17 @@
 ---
-name: "Mix Stamp"
-type: "Cocktail notebook & cross-device sync"
+name: "Proof & Paper"
+type: "Product · Web and iOS"
 stack: ["SwiftUI", "React", "TypeScript", "Cloudflare"]
 website: "https://mixstamp.com/"
+appStore: "https://apps.apple.com/us/app/proof-paper/id6802664190"
+image: "../../assets/projects/mixstamp.webp"
+imageAlt: "The cocktail notebook's homepage, with the headline “A good drink. Worth remembering.” and an illustrated green notebook."
 highlights:
-  - "Structured cocktail recipes and variations with quantities, preparation steps, garnish, source attribution, and ingredient scaling."
-  - "A searchable personal journal: find drinks by name or ingredient, save favorites, and record dated made-stamps and tasting notes."
-  - "A native iOS notebook with offline editing and incremental synchronization, alongside an online web app with shared-book administration, preset imports, and JSON backups."
-  - "OAuth-protected MCP tools let AI assistants search, create, and edit recipes through the same permissions and revision checks as the apps."
+  - "Save your own recipes with exact measures, garnishes, and variations kept together."
+  - "Stamp the day you made a drink and leave a tasting note while it is fresh."
+  - "Search by ingredient, browse favorites, and return to recent pours."
+order: 1
 portfolio:
-  order: 3
   summary: "Find, save, and track your favorite cocktails."
   engineering: "Build a fast, responsive, offline-first iOS client with AI-assistant access through MCP."
   layers:
@@ -21,4 +23,4 @@ portfolio:
       tools: "WorkOS AuthKit · OAuth · MCP · Vitest · Playwright · Swift tests"
 ---
 
-A personal cocktail notebook for home-bar enthusiasts: keep the recipe, the variation, and the memory of making it. Mix Stamp pairs an offline-first iOS client with a React web app, both powered by a shared transactional backend. The web app is available now; the iPhone app is under App Store review.
+A personal cocktail notebook for the home bar, built as a web app and an iPhone app.

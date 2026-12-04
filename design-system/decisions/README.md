@@ -25,3 +25,4 @@ What becomes easier, harder, or intentionally unsupported?
 ## Accepted decisions
 
 - [0001 — Keep the system site-scoped](0001-site-scoped-system.md)
+- [0002 — Take the palette from the game, and use one column](0002-game-palette-and-one-column.md)
