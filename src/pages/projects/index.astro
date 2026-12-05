@@ -1,6 +1,8 @@
 ---
-import { Image } from "astro:assets";
-import { getCollection, render } from "astro:content";
+import { renderView } from "../../lib/render-view.ts";
+import { Markdown, MarkdownParser } from "@effect/ui/html";
+import { getImage } from "astro:assets";
+import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 // A project is listed when its entry has an `order`.
@@ -15,7 +17,10 @@ const projects = await Promise.all(
     const { website, appStore, repo } = project.data;
     return {
       ...project,
-      ...(await render(project)),
+      description: MarkdownParser.parseMarkdown(project.body ?? ""),
+      image:
+        project.data.image &&
+        (await getImage({ src: project.data.image, widths: [400, 800] })),
       links: [
         website && { href: website, label: new URL(website).hostname },
         appStore && { href: appStore, label: "App Store" },
@@ -24,59 +29,70 @@ const projects = await Promise.all(
     };
   }),
 );
+const html = await renderView("Projects", (h) =>
+  h.div.class("projects-page").children(
+    h.h1.class("heading").children("Projects"),
+    h.p
+      .class("copy lead")
+      .children(
+        "Products, civic tools, and client websites, designed and built end to end.",
+      ),
+    h.div.class("grid").children(
+      projects.map(({ id, data, links, description, image }) =>
+        h.article
+          .class("card")
+          .attrs({ "aria-labelledby": `${id}-name` })
+          .children(
+            image
+              ? h.img.class("shot").attrs({
+                  src: image.src,
+                  srcset: image.srcSet.attribute,
+                  alt: data.imageAlt ?? "",
+                  sizes: "(max-width: 40rem) 100vw, 22rem",
+                  width: String(image.attributes.width),
+                  height: String(image.attributes.height),
+                  loading: "lazy",
+                  decoding: "async",
+                })
+              : h.div
+                  .class("shot shot--none")
+                  .attrs({ "aria-hidden": "true" })
+                  .children(data.name),
+            h.h2.id(`${id}-name`).children(data.name),
+            h.p.class("type").children(data.type),
+            h.div
+              .class("description")
+              .children(Markdown.viewBlocks(h, description)),
+            h.ul.children(
+              data.highlights.map((highlight) => h.li.children(highlight)),
+            ),
+            h.p
+              .class("links")
+              .children(
+                links.map((link) =>
+                  h.a.attrs({ href: link.href }).children(link.label),
+                ),
+              ),
+          ),
+      ),
+    ),
+  ),
+);
 ---
 
 <BaseLayout
   title="Projects — Joe Saia"
   description={`${projects.map((project) => project.data.name).join(", ")}: products, civic tools, and client websites designed and built end to end by Joe Saia.`}
 >
-  <h1 class="heading">Projects</h1>
-  <p class="copy lead">
-    Products, civic tools, and client websites, designed and built end to end.
-  </p>
-
-  <div class="grid">
-    {projects.map(({ id, data, links, Content }) => (
-      <article class="card" aria-labelledby={`${id}-name`}>
-        {data.image ? (
-          <Image
-            class="shot"
-            src={data.image}
-            alt={data.imageAlt ?? ""}
-            widths={[400, 800]}
-            sizes="(max-width: 40rem) 100vw, 22rem"
-          />
-        ) : (
-          <div class="shot shot--none" aria-hidden="true">
-            {data.name}
-          </div>
-        )}
-        <h2 id={`${id}-name`}>{data.name}</h2>
-        <p class="type">{data.type}</p>
-        <div class="description">
-          <Content />
-        </div>
-        <ul>
-          {data.highlights.map((highlight) => (
-            <li>{highlight}</li>
-          ))}
-        </ul>
-        <p class="links">
-          {links.map((link) => (
-            <a href={link.href}>{link.label}</a>
-          ))}
-        </p>
-      </article>
-    ))}
-  </div>
+  <Fragment set:html={html} />
 </BaseLayout>
 
-<style>
-  .lead {
+<style is:global>
+  :where(.projects-page) .lead {
     color: var(--color-text-muted);
   }
 
-  .grid {
+  :where(.projects-page) .grid {
     display: grid;
     margin-top: var(--space-6);
     padding-top: var(--space-6);
@@ -85,7 +101,7 @@ const projects = await Promise.all(
     gap: var(--space-7) var(--space-6);
   }
 
-  .shot {
+  :where(.projects-page) .shot {
     display: block;
     width: 100%;
     height: auto;
@@ -96,7 +112,7 @@ const projects = await Promise.all(
   }
 
   /* A project without a screenshot gets its name in the game's pixel type. */
-  .shot--none {
+  :where(.projects-page) .shot--none {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -107,24 +123,24 @@ const projects = await Promise.all(
     text-transform: uppercase;
   }
 
-  h2 {
+  :where(.projects-page) h2 {
     margin-top: var(--space-4);
   }
 
-  .type {
+  :where(.projects-page) .type {
     color: var(--color-text-muted);
     font-size: var(--text-small);
   }
 
-  .description {
+  :where(.projects-page) .description {
     margin-top: var(--space-2);
   }
 
-  .description :global(a) {
+  :where(.projects-page) .description a {
     color: var(--color-accent);
   }
 
-  ul {
+  :where(.projects-page) ul {
     margin: var(--space-3) 0 0;
     padding-left: var(--space-4);
     color: var(--color-text-secondary);
@@ -132,15 +148,15 @@ const projects = await Promise.all(
     list-style: square;
   }
 
-  li + li {
+  :where(.projects-page) li + li {
     margin-top: var(--space-1);
   }
 
-  li::marker {
+  :where(.projects-page) li::marker {
     color: var(--color-border-hover);
   }
 
-  .links {
+  :where(.projects-page) .links {
     display: flex;
     margin-top: var(--space-3);
     flex-wrap: wrap;
@@ -148,17 +164,17 @@ const projects = await Promise.all(
     font-size: var(--text-small);
   }
 
-  .links a {
+  :where(.projects-page) .links a {
     color: var(--color-accent);
     text-underline-offset: 0.25em;
   }
 
-  .links a:hover {
+  :where(.projects-page) .links a:hover {
     color: var(--color-accent-hover);
   }
 
   @media (max-width: 40rem) {
-    .grid {
+    :where(.projects-page) .grid {
       grid-template-columns: 1fr;
     }
   }

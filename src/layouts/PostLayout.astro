@@ -2,7 +2,9 @@
 import BaseLayout from "./BaseLayout.astro";
 import SurvivalTo80Chart from "../components/SurvivalTo80Chart.astro";
 import QualityLayers from "../components/QualityLayers.astro";
-import Badge from "../../design-system/components/Badge.astro";
+import { Badge } from "../../design-system/components/primitives.ts";
+import { renderView } from "../lib/render-view.ts";
+import type { Html } from "@effect/ui/html";
 import { formatDate } from "../lib/posts.ts";
 import type { CollectionEntry } from "astro:content";
 
@@ -15,6 +17,31 @@ const { title, date, summary, tags, visualization } = post.data;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const image = new URL("/social-card.png", Astro.site).toString();
 const authorId = `${new URL("/", Astro.site).toString()}#person`;
+
+const BackLink = (h: Html.H<never>) =>
+  h.a
+    .class("quiet-link")
+    .attr("href", "/writing/")
+    .children(h.span.attr("aria-hidden", "true").children("<"), " all writing");
+const header = await renderView("PostHeader", (h) =>
+  h.header.class("post-header").children(
+    BackLink(h),
+    h.h1.children(title),
+    h.time.attr("datetime", date.toISOString()).children(formatDate(date)),
+    visualization && h.p.class("summary").children(summary),
+    tags &&
+      tags.length > 0 &&
+      h.ul
+        .class("tags")
+        .attr("aria-label", "Topics")
+        .children(
+          tags.map((tag) => h.li.children(Badge(h, { tone: "neutral" }, tag))),
+        ),
+  ),
+);
+const footer = await renderView("PostFooter", (h) =>
+  h.footer.class("post-footer").children(BackLink(h)),
+);
 
 const articleJsonLd = {
   "@context": "https://schema.org",
@@ -51,23 +78,7 @@ const articleJsonLd = {
   </Fragment>
 
   <article>
-    <header class="post-header">
-      <a class="quiet-link" href="/writing/">
-        <span aria-hidden="true">&lt;</span> all writing
-      </a>
-      <h1>{title}</h1>
-      <time datetime={date.toISOString()}>{formatDate(date)}</time>
-      {visualization && <p class="summary">{summary}</p>}
-      {tags && tags.length > 0 && (
-        <ul class="tags" aria-label="Topics">
-          {tags.map((tag: string) => (
-            <li>
-              <Badge tone="neutral">{tag}</Badge>
-            </li>
-          ))}
-        </ul>
-      )}
-    </header>
+    <Fragment set:html={header} />
 
     <div class="prose">
       {visualization === "survival-to-80" && <SurvivalTo80Chart />}
@@ -75,20 +86,16 @@ const articleJsonLd = {
       {visualization === "quality-layers" && <QualityLayers />}
     </div>
 
-    <footer class="post-footer">
-      <a class="quiet-link" href="/writing/">
-        <span aria-hidden="true">&lt;</span> all writing
-      </a>
-    </footer>
+    <Fragment set:html={footer} />
   </article>
 </BaseLayout>
 
-<style>
+<style is:global>
   .post-header {
     margin-bottom: var(--space-7);
   }
 
-  h1 {
+  .post-header h1 {
     max-width: 24ch;
     margin: var(--space-6) 0 var(--space-3);
     font-size: var(--text-title);
@@ -97,17 +104,17 @@ const articleJsonLd = {
     text-wrap: balance;
   }
 
-  time {
+  .post-header time {
     color: var(--color-text-muted);
   }
 
-  .summary {
+  .post-header .summary {
     max-width: 60ch;
     margin-top: var(--space-4);
     color: var(--color-text-secondary);
   }
 
-  .tags {
+  .post-header .tags {
     display: flex;
     margin: var(--space-4) 0 0;
     padding: 0;

@@ -1,7 +1,10 @@
 ---
+import { renderView } from "../../lib/render-view.ts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Button from "../../../design-system/components/Button.astro";
-import Eyebrow from "../../../design-system/components/Eyebrow.astro";
+import {
+  Button,
+  Eyebrow,
+} from "../../../design-system/components/primitives.ts";
 
 const history = [
   {
@@ -40,87 +43,89 @@ const history = [
     role: "Senior research assistant.",
   },
 ];
+const html = await renderView("About", (h) =>
+  h.div.class("about-page").children(
+    h.h1.class("heading").children("About"),
+    h.section
+      .class("row")
+      .attrs({ "aria-labelledby": "interests" })
+      .children(
+        Eyebrow(h, { as: "h2", id: "interests" }, "Interests"),
+        h.p.children(
+          "Economics taught me to make assumptions explicit and separate signal from noise. Engineering taught me that a correct model only matters if it can survive contact with a real product, organization, and user. The work I enjoy most sits at those boundaries: technically difficult, operationally important, and too ambiguous for any one discipline to solve alone.",
+        ),
+      ),
+    h.section
+      .class("row")
+      .attrs({ "aria-labelledby": "background" })
+      .children(
+        Eyebrow(h, { as: "h2", id: "background" }, "Background"),
+        h.p.children(
+          "I have 15 years of software and data experience across startups, healthtech, AI, and the public sector, as well as a PhD in economics. I studied physics and economics at Rensselaer, started as a data engineer at the Federal Reserve, and went deep on Bayesian methods and causal inference at Columbia. Since then I have built data pipelines at Revelio Labs, grown from an individual contributor into a leader at Perry Health, and led a 26-person engineering organization at Rhythm Management Group. I now run Unhistoric Acts Foundation, which builds Town Crier.",
+        ),
+      ),
+    h.section
+      .class("row")
+      .attrs({ "aria-labelledby": "work" })
+      .children(
+        Eyebrow(h, { as: "h2", id: "work" }, "Work"),
+        h.ol
+          .class("history")
+          .children(
+            history.map((entry) =>
+              h.li.children(
+                h.span.class("dates").children(entry.dates),
+                h.div.children(
+                  h.h3.children(entry.place),
+                  h.p.children(entry.role),
+                ),
+              ),
+            ),
+          ),
+      ),
+    h.section
+      .class("row")
+      .attrs({ "aria-labelledby": "contact" })
+      .children(
+        Eyebrow(h, { as: "h2", id: "contact" }, "Contact"),
+        h.div
+          .class("actions")
+          .children(
+            Button(
+              h,
+              { href: "mailto:joe5saia@gmail.com", variant: "primary" },
+              "Email Joe",
+            ),
+            Button(
+              h,
+              { href: "/joe_saia_resume.pdf", download: true },
+              "Résumé (PDF)",
+            ),
+          ),
+      ),
+  ),
+);
 ---
 
 <BaseLayout
   title="About — Joe Saia"
   description="What Joe Saia likes to work on, and where he has worked: Unhistoric Acts Foundation, Rhythm Management Group, Perry Health, Revelio Labs, Columbia, and the Federal Reserve Board."
 >
-  <h1 class="heading">About</h1>
-
-  <section class="row" aria-labelledby="interests">
-    <Eyebrow as="h2" id="interests">
-      Interests
-    </Eyebrow>
-    <p>
-      Economics taught me to make assumptions explicit and separate signal from
-      noise. Engineering taught me that a correct model only matters if it can
-      survive contact with a real product, organization, and user. The work I
-      enjoy most sits at those boundaries: technically difficult, operationally
-      important, and too ambiguous for any one discipline to solve alone.
-    </p>
-  </section>
-
-  <section class="row" aria-labelledby="background">
-    <Eyebrow as="h2" id="background">
-      Background
-    </Eyebrow>
-    <p>
-      I have 15 years of software and data experience across startups,
-      healthtech, AI, and the public sector, as well as a PhD in economics. I
-      studied physics and economics at Rensselaer, started as a data engineer at
-      the Federal Reserve, and went deep on Bayesian methods and causal
-      inference at Columbia. Since then I have built data pipelines at Revelio
-      Labs, grown from an individual contributor into a leader at Perry Health,
-      and led a 26-person engineering organization at Rhythm Management Group. I
-      now run Unhistoric Acts Foundation, which builds Town Crier.
-    </p>
-  </section>
-
-  <section class="row" aria-labelledby="work">
-    <Eyebrow as="h2" id="work">
-      Work
-    </Eyebrow>
-    <ol class="history">
-      {history.map((entry) => (
-        <li>
-          <span class="dates">{entry.dates}</span>
-          <div>
-            <h3>{entry.place}</h3>
-            <p>{entry.role}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="row" aria-labelledby="contact">
-    <Eyebrow as="h2" id="contact">
-      Contact
-    </Eyebrow>
-    <div class="actions">
-      <Button href="mailto:joe5saia@gmail.com" variant="primary">
-        Email Joe
-      </Button>
-      <Button href="/joe_saia_resume.pdf" download>
-        Résumé (PDF)
-      </Button>
-    </div>
-  </section>
+  <Fragment set:html={html} />
 </BaseLayout>
 
-<style>
-  .row > p {
+<style is:global>
+  :where(.about-page) .row > p {
     max-width: 62ch;
   }
 
-  .history {
+  :where(.about-page) .history {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .history li {
+  :where(.about-page) .history li {
     display: grid;
     padding: var(--space-3) 0;
     border-bottom: var(--line-width) solid var(--color-border);
@@ -128,28 +133,28 @@ const history = [
     gap: var(--space-4);
   }
 
-  .history li:first-child {
+  :where(.about-page) .history li:first-child {
     padding-top: 0;
   }
 
-  .history li:last-child {
+  :where(.about-page) .history li:last-child {
     padding-bottom: 0;
     border-bottom: 0;
   }
 
-  .dates {
+  :where(.about-page) .dates {
     color: var(--color-text-muted);
     font-size: var(--text-small);
     line-height: 1.95;
     white-space: nowrap;
   }
 
-  .history p {
+  :where(.about-page) .history p {
     color: var(--color-text-secondary);
     font-size: var(--text-small);
   }
 
-  .actions {
+  :where(.about-page) .actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);

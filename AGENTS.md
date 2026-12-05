@@ -119,7 +119,7 @@ Joe writes every post himself. On posts, Amp copy-edits and comments; it does no
 
 ## Code Conventions
 
-- Use Astro components (`.astro`) for all UI
+- Build site views with Effect UI's HTML builders and `src/lib/render-view.ts`. Use Astro for routes, document metadata, Markdown, images and client script entries. The pinned Effect UI snapshot's API guide is `node_modules/@effect/ui/AGENTS.md`.
 - Tailwind v4 for styling; no separate CSS files except global.css
 - TypeScript strict mode enabled (`astro/tsconfigs/strict`), plus `noUnusedLocals` and `noUnusedParameters`
 - Format with oxfmt (`.oxfmtrc.json`); posts in `src/content/writing/` are not formatted, because Joe writes them

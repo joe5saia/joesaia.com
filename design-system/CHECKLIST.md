@@ -143,7 +143,7 @@ Portraits are editorial images rather than account identities.
 
 ### Badge
 
-Implemented by `components/Badge.astro` for static article metadata.
+Implemented by `Badge` in `components/primitives.ts` for static article metadata.
 
 | ID                     | Item               | Status   | Evidence or decision                 |
 | ---------------------- | ------------------ | -------- | ------------------------------------ |
@@ -157,7 +157,7 @@ Implemented by `components/Badge.astro` for static article metadata.
 
 ### Button
 
-Implemented by `components/Button.astro` and used by production pages.
+Implemented by `Button` in `components/primitives.ts` and used by production pages.
 
 | ID                    | Item               | Status   | Evidence or decision                                            |
 | --------------------- | ------------------ | -------- | --------------------------------------------------------------- |
@@ -239,7 +239,7 @@ No form or multi-selection workflow exists.
 
 ### Divider
 
-Implemented by `components/Divider.astro` and by native section borders.
+Implemented by `Divider` in `components/primitives.ts` and by native section borders.
 
 | ID                    | Item               | Status   | Evidence or decision                                         |
 | --------------------- | ------------------ | -------- | ------------------------------------------------------------ |

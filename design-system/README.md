@@ -29,7 +29,7 @@ design-system/
 ├── CHECKLIST.md              # Exhaustive designsystemchecklist.com audit
 ├── CHANGELOG.md              # User-visible system changes
 ├── Showcase.astro            # Private visual catalog
-├── components/               # Reusable Astro primitives
+├── components/               # Reusable Effect UI view functions
 ├── decisions/                # Lightweight architecture decision records
 └── templates/                # Change and feature proposal templates
 ```

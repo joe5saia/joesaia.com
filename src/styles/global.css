@@ -313,3 +313,195 @@ quality-layers summary:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+.ds-badge {
+  display: inline-flex;
+  border: var(--line-width) solid var(--color-accent);
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  line-height: 1;
+}
+
+.ds-badge--small {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-small);
+}
+
+.ds-badge--medium {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-body);
+}
+
+.ds-badge--neutral {
+  border-color: var(--color-border-hover);
+  color: var(--color-text-muted);
+}
+
+.ds-badge__icon {
+  display: inline-flex;
+}
+
+.ds-button {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 2.75rem;
+  border: var(--line-width) solid var(--color-border-hover);
+  border-radius: var(--radius-none);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ds-button--medium {
+  padding: var(--space-3) var(--space-4);
+}
+
+.ds-button--small {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-small);
+}
+
+.ds-button--primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-surface);
+}
+
+.ds-button--quiet {
+  border-color: transparent;
+  color: var(--color-text-muted);
+}
+
+.ds-button:not([aria-disabled="true"]):not(:disabled):hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.ds-button--primary:not([aria-disabled="true"]):not(:disabled):hover {
+  border-color: var(--color-accent-hover);
+  background: var(--color-accent-hover);
+  color: var(--color-surface);
+}
+
+.ds-button:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+.ds-button[aria-disabled="true"],
+.ds-button:disabled {
+  border-style: dashed;
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.ds-button__label,
+.ds-button__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Loading: a block that blinks, like a terminal cursor. */
+.ds-button__loader {
+  width: 0.5rem;
+  height: 0.875rem;
+  background: currentColor;
+  animation: ds-button-blink var(--duration-blink) steps(2, jump-none) infinite;
+}
+
+.ds-button__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes ds-button-blink {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-button__loader {
+    animation: none;
+  }
+}
+
+/* A section label in the game's pixel type and the color of its flag. */
+.ds-eyebrow {
+  margin: 0;
+  color: var(--color-signal);
+  font-family: var(--font-pixel);
+  font-size: var(--text-label);
+  font-weight: 400;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.ds-divider {
+  flex: none;
+  background: var(--color-border);
+}
+
+.ds-divider--horizontal {
+  width: 100%;
+  height: var(--line-width);
+}
+
+.ds-divider--vertical {
+  width: var(--line-width);
+  min-height: 100%;
+  align-self: stretch;
+}
+
+.posts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.posts li {
+  display: flex;
+  padding: var(--space-1) 0;
+  gap: var(--space-5);
+}
+
+.posts time {
+  flex: 0 0 13ch;
+  color: var(--color-text-muted);
+}
+
+.posts a {
+  text-decoration: none;
+}
+
+.posts a:hover {
+  color: var(--color-accent);
+}
+
+@media (max-width: 32rem) {
+  .posts li {
+    padding: var(--space-2) 0;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .posts time {
+    flex-basis: auto;
+  }
+}

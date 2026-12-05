@@ -1,19 +1,23 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PostList from "../../components/PostList.astro";
+import { PostList } from "../../components/PostList.ts";
+import { renderView } from "../../lib/render-view.ts";
 import { getPosts } from "../../lib/posts.ts";
 
 const posts = await getPosts();
+const html = await renderView("Writing", (h) =>
+  h.div.children(
+    h.h1.class("heading").children("Writing"),
+    posts.length > 0
+      ? PostList(h, { posts })
+      : h.p.class("copy").children("No posts yet. Check back soon."),
+  ),
+);
 ---
 
 <BaseLayout
   title="Writing — Joe Saia"
   description="Posts on software delivery with coding agents, engineering leadership, and AI."
 >
-  <h1 class="heading">Writing</h1>
-  {posts.length > 0 ? (
-    <PostList posts={posts} />
-  ) : (
-    <p class="copy">No posts yet. Check back soon.</p>
-  )}
+  <Fragment set:html={html} />
 </BaseLayout>

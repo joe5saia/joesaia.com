@@ -21,8 +21,6 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
-    server: {
-      allowedHosts: env.AMP_ORB ? true : undefined,
-    },
+    server: env.AMP_ORB ? { allowedHosts: true } : {},
   },
 });

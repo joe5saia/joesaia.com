@@ -1,9 +1,10 @@
 ---
+import { renderView } from "../lib/render-view.ts";
 import { BALL } from "../game/ball.ts";
 
 interface Props {
   /** The id of the panel the pixel ball opens: the game, on the home page. */
-  gamePanel?: string;
+  gamePanel?: string | undefined;
 }
 
 const { gamePanel } = Astro.props;
@@ -21,14 +22,13 @@ const isCurrent = (href: string) =>
 
 // On the home page the ball is a button that opens the game. Elsewhere it is
 // decoration.
-const Tag = gamePanel ? "button" : "span";
 const ballProps = gamePanel
   ? ({
       type: "button",
       "aria-expanded": "false",
       "aria-controls": gamePanel,
       "aria-label": "Play Symmetry Breaker, a small physics game",
-      "data-game-toggle": true,
+      "data-game-toggle": "true",
     } as const)
   : ({ "aria-hidden": "true" } as const);
 
@@ -37,36 +37,42 @@ const pixels = BALL.flatMap((row, y) =>
     ({ pixel }) => pixel !== ".",
   ),
 );
+const html = await renderView("Header", (h) =>
+  h.header.class("site-header").children(
+    (gamePanel ? h.button : h.span)
+      .class("ball")
+      .attrs(ballProps)
+      .children(
+        h.svg
+          .attrs({
+            viewBox: "0 0 7 7",
+            "shape-rendering": "crispEdges",
+            "aria-hidden": "true",
+          })
+          .children(
+            pixels.map(({ x, y, pixel }) =>
+              h.rect
+                .class(pixel === "H" && "shine")
+                .attrs({ x: String(x), y: String(y), width: "1", height: "1" }),
+            ),
+          ),
+      ),
+    h.a.class("wordmark").attrs({ href: "/" }).children("Joe Saia"),
+    h.nav.attrs({ "aria-label": "Primary" }).children(
+      navItems.map((item) =>
+        h.a
+          .attrs({
+            href: item.href,
+            "aria-current": isCurrent(item.href) ? "page" : undefined,
+          })
+          .children(item.label),
+      ),
+    ),
+  ),
+);
 ---
 
-<header class="site-header">
-  <Tag class="ball" {...ballProps}>
-    <svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">
-      {pixels.map(({ x, y, pixel }) => (
-        <rect
-          x={x}
-          y={y}
-          width="1"
-          height="1"
-          class:list={[pixel === "H" && "shine"]}
-        />
-      ))}
-    </svg>
-  </Tag>
-  <a class="wordmark" href="/">
-    Joe Saia
-  </a>
-  <nav aria-label="Primary">
-    {navItems.map((item) => (
-      <a
-        href={item.href}
-        aria-current={isCurrent(item.href) ? "page" : undefined}
-      >
-        {item.label}
-      </a>
-    ))}
-  </nav>
-</header>
+<Fragment set:html={html} />
 
 <script>
   // The ball opens and closes the game. /#play opens it on arrival.
@@ -83,8 +89,7 @@ const pixels = BALL.flatMap((row, y) =>
     if (location.hash === "#play") toggle();
   }
 </script>
-
-<style>
+<style is:global>
   .site-header {
     display: flex;
     margin-bottom: var(--space-7);
@@ -94,7 +99,7 @@ const pixels = BALL.flatMap((row, y) =>
   }
 
   /* The ball is 14px; its padding makes the button 24px to hit. */
-  .ball {
+  :where(.site-header) .ball {
     display: inline-flex;
     margin: -5px;
     padding: 5px;
@@ -104,43 +109,43 @@ const pixels = BALL.flatMap((row, y) =>
     line-height: 0;
   }
 
-  button.ball {
+  :where(.site-header) button.ball {
     cursor: pointer;
   }
 
   /* The padding already sets the outline off from the ball. */
-  button.ball:focus-visible {
+  :where(.site-header) button.ball:focus-visible {
     outline-offset: 0;
   }
 
-  .ball svg {
+  :where(.site-header) .ball svg {
     width: 14px;
     height: 14px;
     fill: currentColor;
   }
 
-  .ball .shine {
+  :where(.site-header) .ball .shine {
     fill: var(--color-text-primary);
   }
 
   /* Until the game is open, the ball hops every few seconds: a hint that it
      can be pressed. Each frame moves it one sprite pixel, which is 2px. */
-  button.ball[aria-expanded="false"] svg {
+  :where(.site-header) button.ball[aria-expanded="false"] svg {
     animation: ball-hop var(--duration-hop) step-end 1s infinite;
   }
 
   /* Under a pointer the ball brightens and lifts; a press sets it down. */
   @media (hover: hover) {
-    button.ball:hover {
+    :where(.site-header) button.ball:hover {
       color: var(--color-accent-hover);
     }
 
-    button.ball:hover svg {
+    :where(.site-header) button.ball:hover svg {
       transform: translateY(-2px);
       animation: none;
     }
 
-    button.ball:active svg {
+    :where(.site-header) button.ball:active svg {
       transform: none;
     }
   }
@@ -163,12 +168,12 @@ const pixels = BALL.flatMap((row, y) =>
   }
 
   @media (prefers-reduced-motion: reduce) {
-    button.ball[aria-expanded="false"] svg {
+    :where(.site-header) button.ball[aria-expanded="false"] svg {
       animation: none;
     }
   }
 
-  .wordmark {
+  :where(.site-header) .wordmark {
     margin-right: auto;
     font-weight: 500;
     letter-spacing: var(--tracking-heading);
@@ -176,18 +181,18 @@ const pixels = BALL.flatMap((row, y) =>
     text-transform: uppercase;
   }
 
-  nav {
+  :where(.site-header) nav {
     display: flex;
     gap: var(--space-5);
   }
 
-  nav a {
+  :where(.site-header) nav a {
     color: var(--color-text-muted);
     text-decoration: none;
   }
 
-  nav a:hover,
-  nav a[aria-current] {
+  :where(.site-header) nav a:hover,
+  :where(.site-header) nav a[aria-current] {
     color: var(--color-text-primary);
   }
 </style>

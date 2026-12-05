@@ -1,48 +1,60 @@
 ---
+import { renderView } from "../lib/render-view.ts";
 // Symmetry Breaker: a small game about a field rolling in its potential.
 // src/game/field-game.ts drives this markup; src/game/stages.ts is the physics.
 const gaugeCells = 6;
+const html = await renderView("FieldGame", (h) =>
+  h.el("field-game").children(
+    h.div.class("hud").children(
+      h.span.attrs({ "data-stage": "" }),
+      h.span.class("time").attrs({ "data-time": "" }),
+      h.span.class("gauge").children(
+        h.span.attrs({ "data-gauge": "" }),
+        h.span
+          .class("bar")
+          .attrs({ "data-bar": "" })
+          .children(Array.from({ length: gaugeCells }, () => h.i)),
+      ),
+      h.button
+        .class("mute")
+        .attrs({ type: "button", "data-mute": "", "aria-pressed": "true" })
+        .children("Sound on"),
+    ),
+    h.canvas.attrs({
+      role: "img",
+      "aria-label":
+        "A ball, the field, resting on a pixel-art potential energy curve. A flag marks the vacuum to reach.",
+    }),
+    h.div.class("foot").children(
+      h.p.attrs({ "data-message": "", "aria-live": "polite" }),
+      h.div.class("controls").children(
+        h.button
+          .attrs({
+            type: "button",
+            "data-push": "left",
+            "aria-label": "Push the field left",
+          })
+          .children("<"),
+        h.button.class("action").attrs({ type: "button", "data-action": "" }),
+        h.button
+          .attrs({
+            type: "button",
+            "data-push": "right",
+            "aria-label": "Push the field right",
+          })
+          .children(">"),
+      ),
+    ),
+  ),
+);
 ---
 
-<field-game>
-  <div class="hud">
-    <span data-stage></span>
-    <span class="time" data-time></span>
-    <span class="gauge">
-      <span data-gauge></span>
-      <span class="bar" data-bar>
-        {Array.from({ length: gaugeCells }, () => (
-          <i />
-        ))}
-      </span>
-    </span>
-    <button type="button" class="mute" data-mute aria-pressed="true">
-      Sound on
-    </button>
-  </div>
-  <canvas
-    role="img"
-    aria-label="A ball, the field, resting on a pixel-art potential energy curve. A flag marks the vacuum to reach."
-  ></canvas>
-  <div class="foot">
-    <p data-message aria-live="polite"></p>
-    <div class="controls">
-      <button type="button" data-push="left" aria-label="Push the field left">
-        &lt;
-      </button>
-      <button type="button" class="action" data-action></button>
-      <button type="button" data-push="right" aria-label="Push the field right">
-        &gt;
-      </button>
-    </div>
-  </div>
-</field-game>
+<Fragment set:html={html} />
 
 <script>
   import "../game/field-game.ts";
 </script>
-
-<style>
+<style is:global>
   /* The canvas reads these eight colors as --fg-<name>. They are the site's
      palette: design-system/tokens.css takes its colors from this game. */
   field-game {
@@ -64,7 +76,7 @@ const gaugeCells = 6;
     text-transform: uppercase;
   }
 
-  .hud {
+  :where(field-game) .hud {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -72,13 +84,13 @@ const gaugeCells = 6;
     padding: 8px 0;
   }
 
-  .time,
-  .mute {
+  :where(field-game) .time,
+  :where(field-game) .mute {
     color: var(--fg-marker);
   }
 
   /* A text button in the readout row, still 24px tall to hit. */
-  .mute {
+  :where(field-game) .mute {
     min-width: 0;
     min-height: 24px;
     margin: -8px 0;
@@ -87,33 +99,33 @@ const gaugeCells = 6;
     background: none;
   }
 
-  .mute:active {
+  :where(field-game) .mute:active {
     background: none;
     color: var(--fg-text);
   }
 
-  .gauge {
+  :where(field-game) .gauge {
     color: var(--fg-flag);
   }
 
-  .bar {
+  :where(field-game) .bar {
     display: inline-flex;
     gap: 2px;
     margin-left: 0.6em;
     vertical-align: -1px;
   }
 
-  .bar i {
+  :where(field-game) .bar i {
     width: 0.7em;
     height: 1em;
     border: 1px solid currentColor;
   }
 
-  .bar i.on {
+  :where(field-game) .bar i.on {
     background: currentColor;
   }
 
-  canvas {
+  :where(field-game) canvas {
     display: block;
     width: 100%;
     height: clamp(150px, 36vw, 260px);
@@ -121,7 +133,7 @@ const gaugeCells = 6;
     image-rendering: pixelated;
   }
 
-  .foot {
+  :where(field-game) .foot {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
@@ -132,18 +144,18 @@ const gaugeCells = 6;
     padding: 12px 0;
   }
 
-  .foot p {
+  :where(field-game) .foot p {
     flex: 1 1 240px;
     max-width: 64ch;
     margin: 0;
   }
 
-  .controls {
+  :where(field-game) .controls {
     display: flex;
     gap: 8px;
   }
 
-  button {
+  :where(field-game) button {
     min-width: 44px;
     min-height: 44px;
     padding: 8px 12px;
@@ -159,34 +171,34 @@ const gaugeCells = 6;
     -webkit-touch-callout: none;
   }
 
-  button:active {
+  :where(field-game) button:active {
     background: var(--fg-text);
     color: var(--fg-sky);
   }
 
-  button:focus-visible {
+  :where(field-game) button:focus-visible {
     outline: 2px solid var(--fg-flag);
     outline-offset: 2px;
   }
 
-  .action {
+  :where(field-game) .action {
     border-color: var(--fg-ball);
     color: var(--fg-ball);
   }
 
-  .bar[hidden],
-  button[hidden] {
+  :where(field-game) .bar[hidden],
+  :where(field-game) button[hidden] {
     display: none;
   }
 
   /* On a phone the push buttons sit under each thumb. */
   @media (max-width: 520px) {
-    .controls {
+    :where(field-game) .controls {
       flex: 1 0 100%;
       justify-content: space-between;
     }
 
-    .controls button {
+    :where(field-game) .controls button {
       min-width: 64px;
       min-height: 56px;
     }

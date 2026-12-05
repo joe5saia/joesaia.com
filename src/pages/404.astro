@@ -1,6 +1,25 @@
 ---
+import { renderView } from "../lib/render-view.ts";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Button from "../../design-system/components/Button.astro";
+import { Button } from "../../design-system/components/primitives.ts";
+const html = await renderView("NotFound", (h) =>
+  h.div
+    .class("not-found")
+    .children(
+      h.h1.class("heading").children("404"),
+      h.p
+        .class("copy")
+        .children(
+          "This page doesn't exist or has moved. The field has no vacuum here.",
+        ),
+      h.div
+        .class("actions")
+        .children(
+          Button(h, { href: "/", variant: "primary" }, "Return home"),
+          Button(h, { href: "/writing/" }, "Browse writing"),
+        ),
+    ),
+);
 ---
 
 <BaseLayout
@@ -8,20 +27,11 @@ import Button from "../../design-system/components/Button.astro";
   description="The page you're looking for doesn't exist."
   noindex={true}
 >
-  <h1 class="heading">404</h1>
-  <p class="copy">
-    This page doesn't exist or has moved. The field has no vacuum here.
-  </p>
-  <div class="actions">
-    <Button href="/" variant="primary">
-      Return home
-    </Button>
-    <Button href="/writing/">Browse writing</Button>
-  </div>
+  <Fragment set:html={html} />
 </BaseLayout>
 
-<style>
-  .actions {
+<style is:global>
+  :where(.not-found) .actions {
     display: flex;
     margin-top: var(--space-5);
     flex-wrap: wrap;

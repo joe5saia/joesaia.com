@@ -2,7 +2,7 @@
 
 Joe Saia's personal site: a one-line pitch, a blog, projects, and a short About page, in one monospace column. A small physics game, Symmetry Breaker, sits behind the pixel ball next to the name on the home page, and the site takes its colors from it.
 
-Built with [Astro](https://astro.build) and [Tailwind CSS v4](https://tailwindcss.com). Deploys to [Cloudflare Pages](https://pages.cloudflare.com).
+[Effect UI](https://ui.effect.website/) renders the views to static HTML. [Astro](https://astro.build) supplies file-based routes, blog Markdown, optimized images and feeds; [Tailwind CSS v4](https://tailwindcss.com) supplies styles. The browser loads no Effect UI runtime. The canvas game and the Rust/WASM calculator keep their existing browser controls. Deploys to [Cloudflare Pages](https://pages.cloudflare.com).
 
 ## Quick Start
 

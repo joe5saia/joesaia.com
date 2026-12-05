@@ -1,7 +1,8 @@
 ---
+import { renderView } from "../lib/render-view.ts";
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Eyebrow from "../../design-system/components/Eyebrow.astro";
+import { Eyebrow } from "../../design-system/components/primitives.ts";
 import articleImage from "../content/writing/i_made_this_meme.jpg";
 import headshot from "../assets/joe-saia-headshot.jpg";
 
@@ -49,6 +50,114 @@ const assets = [
     usage: "Not on any page",
   },
 ];
+const html = await renderView("BrandAssets", (h) =>
+  h.div.class("brand-assets").children(
+    h.h1.class("heading").children("Brand assets"),
+    h.p
+      .class("copy lede")
+      .children(
+        "Every image the site uses, shown in context. This page is unlinked and excluded from search indexing and the sitemap.",
+      ),
+    h.section
+      .class("row")
+      .attrs({ "aria-labelledby": "sharing" })
+      .children(
+        Eyebrow(h, { as: "h2", id: "sharing" }, "Sharing"),
+        h.div.class("stack").children(
+          h.p
+            .class("note")
+            .children(
+              h.code.children("social-card.png"),
+              " is the link preview for every page and post. The second image is the centered square crop some apps use.",
+            ),
+          h.img.class("frame").attrs({
+            src: "/social-card.png",
+            alt: "Joe Saia, in pixel type, above a ball resting on a pixel-art hill between two flags",
+            width: "1200",
+            height: "630",
+          }),
+          h.img.class("frame square").attrs({
+            src: "/social-card.png",
+            alt: "The social card cropped to a centered square",
+            width: "1200",
+            height: "630",
+          }),
+        ),
+      ),
+    h.section
+      .class("row")
+      .attrs({ "aria-labelledby": "identity" })
+      .children(
+        Eyebrow(h, { as: "h2", id: "identity" }, "Identity"),
+        h.div.class("stack").children(
+          h.p
+            .class("note")
+            .children(
+              "The favicon is the game's ball, at the sizes of a browser tab, a bookmark, and an avatar, on a light and on a dark tab bar.",
+            ),
+          ["light", "dark"].map((background) =>
+            h.div.class("frame", "icons", background).children(
+              faviconSizes.map((size) =>
+                h.img.attrs({
+                  src: "/favicon.svg",
+                  alt: `Favicon at ${size} pixels on ${background}`,
+                  width: String(size),
+                  height: String(size),
+                }),
+              ),
+            ),
+          ),
+        ),
+      ),
+    h.section
+      .class("row")
+      .attrs({ "aria-labelledby": "imagery" })
+      .children(
+        Eyebrow(h, { as: "h2", id: "imagery" }, "Imagery"),
+        h.div.class("stack").children(
+          h.p
+            .class("note")
+            .children("Project screenshots, as the projects page crops them."),
+          h.ul.class("shots").children(
+            screenshots.map(({ name, image, imageAlt }) =>
+              h.li.children(
+                h.img.class("frame").attrs({
+                  src: image.src,
+                  alt: imageAlt ?? "",
+                  width: String(image.width),
+                  height: String(image.height),
+                  loading: "lazy",
+                }),
+                h.span.children(name),
+              ),
+            ),
+          ),
+        ),
+      ),
+    h.section
+      .class("row")
+      .attrs({ "aria-labelledby": "inventory" })
+      .children(
+        Eyebrow(h, { as: "h2", id: "inventory" }, "Inventory"),
+        h.ul
+          .class("inventory")
+          .children(
+            assets.map((asset) =>
+              h.li.children(
+                h.img.attrs({ src: asset.src, alt: "" }),
+                h.div.children(
+                  h.h3.children(asset.name),
+                  h.p.children(asset.usage),
+                  h.p
+                    .class("detail")
+                    .children(asset.path, " · ", asset.details),
+                ),
+              ),
+            ),
+          ),
+      ),
+  ),
+);
 ---
 
 <BaseLayout
@@ -56,141 +165,43 @@ const assets = [
   description="Private working page for reviewing Joe Saia website imagery and sharing assets."
   noindex
 >
-  <h1 class="heading">Brand assets</h1>
-  <p class="copy lede">
-    Every image the site uses, shown in context. This page is unlinked and
-    excluded from search indexing and the sitemap.
-  </p>
-
-  <section class="row" aria-labelledby="sharing">
-    <Eyebrow as="h2" id="sharing">
-      Sharing
-    </Eyebrow>
-    <div class="stack">
-      <p class="note">
-        <code>social-card.png</code> is the link preview for every page and
-        post. The second image is the centered square crop some apps use.
-      </p>
-      <img
-        class="frame"
-        src="/social-card.png"
-        alt="Joe Saia, in pixel type, above a ball resting on a pixel-art hill between two flags"
-        width="1200"
-        height="630"
-      />
-      <img
-        class="frame square"
-        src="/social-card.png"
-        alt="The social card cropped to a centered square"
-        width="1200"
-        height="630"
-      />
-    </div>
-  </section>
-
-  <section class="row" aria-labelledby="identity">
-    <Eyebrow as="h2" id="identity">
-      Identity
-    </Eyebrow>
-    <div class="stack">
-      <p class="note">
-        The favicon is the game's ball, at the sizes of a browser tab, a
-        bookmark, and an avatar, on a light and on a dark tab bar.
-      </p>
-      {["light", "dark"].map((background) => (
-        <div class:list={["frame", "icons", background]}>
-          {faviconSizes.map((size) => (
-            <img
-              src="/favicon.svg"
-              alt={`Favicon at ${size} pixels on ${background}`}
-              width={size}
-              height={size}
-            />
-          ))}
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="row" aria-labelledby="imagery">
-    <Eyebrow as="h2" id="imagery">
-      Imagery
-    </Eyebrow>
-    <div class="stack">
-      <p class="note">Project screenshots, as the projects page crops them.</p>
-      <ul class="shots">
-        {screenshots.map(({ name, image, imageAlt }) => (
-          <li>
-            <img
-              class="frame"
-              src={image.src}
-              alt={imageAlt ?? ""}
-              width={image.width}
-              height={image.height}
-              loading="lazy"
-            />
-            <span>{name}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="row" aria-labelledby="inventory">
-    <Eyebrow as="h2" id="inventory">
-      Inventory
-    </Eyebrow>
-    <ul class="inventory">
-      {assets.map((asset) => (
-        <li>
-          <img src={asset.src} alt="" />
-          <div>
-            <h3>{asset.name}</h3>
-            <p>{asset.usage}</p>
-            <p class="detail">
-              {asset.path} · {asset.details}
-            </p>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </section>
+  <Fragment set:html={html} />
 </BaseLayout>
 
-<style>
-  .lede {
+<style is:global>
+  :where(.brand-assets) .lede {
     margin-bottom: var(--space-6);
     color: var(--color-text-secondary);
   }
 
-  .stack {
+  :where(.brand-assets) .stack {
     display: grid;
     gap: var(--space-4);
   }
 
-  .note {
+  :where(.brand-assets) .note {
     max-width: 62ch;
     color: var(--color-text-secondary);
     font-size: var(--text-small);
   }
 
-  .frame {
+  :where(.brand-assets) .frame {
     border: var(--line-width) solid var(--color-border-hover);
   }
 
-  img.frame {
+  :where(.brand-assets) img.frame {
     display: block;
     width: 100%;
     height: auto;
   }
 
-  img.square {
+  :where(.brand-assets) img.square {
     width: 12rem;
     aspect-ratio: 1;
     object-fit: cover;
   }
 
-  .icons {
+  :where(.brand-assets) .icons {
     display: flex;
     padding: var(--space-5);
     align-items: flex-end;
@@ -199,11 +210,11 @@ const assets = [
   }
 
   /* A light browser tab bar, which no token describes. */
-  .icons.light {
+  :where(.brand-assets) .icons.light {
     background: #ffffff;
   }
 
-  .shots {
+  :where(.brand-assets) .shots {
     display: grid;
     margin: 0;
     padding: 0;
@@ -212,25 +223,25 @@ const assets = [
     list-style: none;
   }
 
-  .shots img {
+  :where(.brand-assets) .shots img {
     aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top;
   }
 
-  .shots span,
-  .detail {
+  :where(.brand-assets) .shots span,
+  :where(.brand-assets) .detail {
     color: var(--color-text-muted);
     font-size: var(--text-small);
   }
 
-  .inventory {
+  :where(.brand-assets) .inventory {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .inventory li {
+  :where(.brand-assets) .inventory li {
     display: grid;
     padding: var(--space-3) 0;
     border-bottom: var(--line-width) solid var(--color-border);
@@ -239,27 +250,27 @@ const assets = [
     gap: var(--space-4);
   }
 
-  .inventory li:first-child {
+  :where(.brand-assets) .inventory li:first-child {
     padding-top: 0;
   }
 
-  .inventory li:last-child {
+  :where(.brand-assets) .inventory li:last-child {
     border-bottom: 0;
   }
 
-  .inventory img {
+  :where(.brand-assets) .inventory img {
     width: 3.5rem;
     height: 3.5rem;
     border: var(--line-width) solid var(--color-border);
     object-fit: cover;
   }
 
-  .inventory p {
+  :where(.brand-assets) .inventory p {
     color: var(--color-text-secondary);
     font-size: var(--text-small);
   }
 
-  .inventory .detail {
+  :where(.brand-assets) .inventory .detail {
     color: var(--color-text-muted);
     overflow-wrap: anywhere;
   }

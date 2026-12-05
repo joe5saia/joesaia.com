@@ -4,6 +4,7 @@
     // oxlint cannot see the template of an .astro file, so its no-unused-vars is
     // blind there. tsc with the content mapper sees the template, so it checks this.
     "noUnusedLocals": true,
+    "exactOptionalPropertyTypes": true,
     "noUnusedParameters": true
   },
   "include": [".astro/types.d.ts", "**/*"],

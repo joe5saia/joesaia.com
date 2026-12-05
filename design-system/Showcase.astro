@@ -1,9 +1,7 @@
 ---
-import Badge from "./components/Badge.astro";
-import Button from "./components/Button.astro";
-import Divider from "./components/Divider.astro";
-import Eyebrow from "./components/Eyebrow.astro";
-import PostList from "../src/components/PostList.astro";
+import { renderView } from "../src/lib/render-view.ts";
+import { Badge, Button, Divider, Eyebrow } from "./components/primitives.ts";
+import { PostList } from "../src/components/PostList.ts";
 import { getPosts } from "../src/lib/posts.ts";
 
 // Each swatch names the part of the game its color comes from.
@@ -30,169 +28,213 @@ const widths = [
 ];
 
 const posts = (await getPosts()).slice(0, 3);
+const html = await renderView("Showcase", (h) =>
+  h.div.class("showcase").children(
+    h.h1.class("heading").children("Design system"),
+    h.p
+      .class("copy lede")
+      .children(
+        "One monospace column in the flat colors of Symmetry Breaker, the game behind the ball on the home page. Version 2.0.0. This page is unlinked and excluded from search indexing and the sitemap.",
+      ),
+    h.section
+      .class("row")
+      .attrs({ "aria-labelledby": "color" })
+      .children(
+        Eyebrow(h, { as: "h2", id: "color" }, "Color"),
+        h.div.children(
+          h.p
+            .class("note")
+            .children(
+              "Every color is flat: no gradients, shadows, or transparency. The ball's gold marks links, focus, and the one primary action. The flag's green marks section labels.",
+            ),
+          h.ul
+            .class("swatches")
+            .attrs({ "data-swatches": "" })
+            .children(
+              colors.map((color) =>
+                h.li.children(
+                  h.div.class("swatch").attrs({
+                    style: `background: var(${color.token})`,
+                    "aria-hidden": "true",
+                  }),
+                  h.h3.children(color.name),
+                  h.code.children(color.token),
+                  h.span.children(
+                    h.span.attrs({ "data-value": color.token }),
+                    " · ",
+                    color.from,
+                  ),
+                ),
+              ),
+            ),
+        ),
+      ),
+    h.section
+      .class("row")
+      .attrs({ "aria-labelledby": "type" })
+      .children(
+        Eyebrow(h, { as: "h2", id: "type" }, "Type"),
+        h.div
+          .class("specimens")
+          .children(
+            h.div.children(
+              h.p
+                .class("meta")
+                .children("Interface · --font-body · IBM Plex Mono"),
+              h.p.children(
+                "Engineering leader and PhD economist who builds AI-native organizations.",
+              ),
+            ),
+            h.div.children(
+              h.p
+                .class("meta")
+                .children(
+                  "Heading · --tracking-heading · body size, uppercase",
+                ),
+              h.p.class("heading specimen-heading").children("Projects"),
+            ),
+            h.div.children(
+              h.p
+                .class("meta")
+                .children("Post prose · --font-prose · IBM Plex Sans"),
+              h.p
+                .class("specimen-prose")
+                .children(
+                  "Economics taught me to make assumptions explicit and separate signal from noise. Engineering taught me that a correct model only matters if it can survive contact with a real product, organization, and user.",
+                ),
+            ),
+            h.div.children(
+              h.p
+                .class("meta")
+                .children("Label · --font-pixel · Press Start 2P"),
+              Eyebrow(h, {}, "Field 1/5 Higgs"),
+            ),
+          ),
+      ),
+    h.section
+      .class("row")
+      .attrs({ "aria-labelledby": "layout" })
+      .children(
+        Eyebrow(h, { as: "h2", id: "layout" }, "Layout"),
+        h.div.children(
+          h.p
+            .class("note")
+            .children(
+              "One column holds every page. Spacing steps from a four-pixel base.",
+            ),
+          h.ol.class("scale").children(
+            spacing.map((token) =>
+              h.li.children(
+                h.code.children(token),
+                h.div.attrs({
+                  style: `width: var(${token})`,
+                  "aria-hidden": "true",
+                }),
+                h.span.attrs({ "data-value": token }),
+              ),
+            ),
+          ),
+          h.dl
+            .class("widths")
+            .children(
+              widths.map((width) =>
+                h.div.children(
+                  h.dt.children(width.name),
+                  h.dd.children(
+                    h.code.children(width.token),
+                    h.span.attrs({ "data-value": width.token }),
+                  ),
+                ),
+              ),
+            ),
+        ),
+      ),
+    h.section
+      .class("row")
+      .attrs({ "aria-labelledby": "components" })
+      .children(
+        Eyebrow(h, { as: "h2", id: "components" }, "Components"),
+        h.div
+          .class("components")
+          .children(
+            h.article.children(
+              h.h3.children("Button"),
+              h.div
+                .class("sample")
+                .children(
+                  Button(h, { variant: "primary" }, "Primary action"),
+                  Button(h, {}, "Secondary action"),
+                  Button(h, { variant: "quiet" }, "Quiet action"),
+                ),
+              h.div
+                .class("sample")
+                .children(
+                  Button(h, { size: "small" }, "Small"),
+                  Button(h, { disabled: true }, "Disabled"),
+                  Button(h, { loading: true }, "Saving"),
+                ),
+            ),
+            h.article.children(
+              h.h3.children("Badge"),
+              h.div
+                .class("sample")
+                .children(
+                  Badge(h, {}, "ai"),
+                  Badge(h, { tone: "neutral" }, "engineering"),
+                  Badge(h, { size: "medium" }, "medium"),
+                ),
+            ),
+            h.article.children(
+              h.h3.children("Eyebrow and divider"),
+              Eyebrow(h, {}, "Background"),
+              Divider(h, { class: "sample-divider", decorative: false }),
+              h.p
+                .class("note")
+                .children(
+                  "An eyebrow labels a section. A divider separates two of them.",
+                ),
+            ),
+            h.article.children(
+              h.h3.children("Post list"),
+              PostList(h, { posts }),
+            ),
+          ),
+      ),
+    h.section
+      .class("row")
+      .attrs({ "aria-labelledby": "content" })
+      .children(
+        Eyebrow(h, { as: "h2", id: "content" }, "Content"),
+        h.div
+          .class("components")
+          .children(
+            h.article.children(
+              h.h3.children("Use"),
+              h.blockquote.children(
+                "“Engineering leader and PhD economist who builds AI-native organizations.”",
+              ),
+              h.p
+                .class("note")
+                .children("Specific role, concrete verb, measured confidence."),
+            ),
+            h.article.children(
+              h.h3.children("Avoid"),
+              h.blockquote.children(
+                "“Revolutionizing the future with game-changing AI solutions!”",
+              ),
+              h.p
+                .class("note")
+                .children(
+                  "Generic claims, inflated language, and punctuation doing the work.",
+                ),
+            ),
+          ),
+      ),
+  ),
+);
 ---
 
-<h1 class="heading">Design system</h1>
-<p class="copy lede">
-  One monospace column in the flat colors of Symmetry Breaker, the game behind
-  the ball on the home page. Version 2.0.0. This page is unlinked and excluded
-  from search indexing and the sitemap.
-</p>
-
-<section class="row" aria-labelledby="color">
-  <Eyebrow as="h2" id="color">
-    Color
-  </Eyebrow>
-  <div>
-    <p class="note">
-      Every color is flat: no gradients, shadows, or transparency. The ball's
-      gold marks links, focus, and the one primary action. The flag's green
-      marks section labels.
-    </p>
-    <ul class="swatches" data-swatches>
-      {colors.map((color) => (
-        <li>
-          <div
-            class="swatch"
-            style={`background: var(${color.token})`}
-            aria-hidden="true"
-          />
-          <h3>{color.name}</h3>
-          <code>{color.token}</code>
-          <span>
-            <span data-value={color.token} /> · {color.from}
-          </span>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
-
-<section class="row" aria-labelledby="type">
-  <Eyebrow as="h2" id="type">
-    Type
-  </Eyebrow>
-  <div class="specimens">
-    <div>
-      <p class="meta">Interface · --font-body · IBM Plex Mono</p>
-      <p>
-        Engineering leader and PhD economist who builds AI-native organizations.
-      </p>
-    </div>
-    <div>
-      <p class="meta">Heading · --tracking-heading · body size, uppercase</p>
-      <p class="heading specimen-heading">Projects</p>
-    </div>
-    <div>
-      <p class="meta">Post prose · --font-prose · IBM Plex Sans</p>
-      <p class="specimen-prose">
-        Economics taught me to make assumptions explicit and separate signal
-        from noise. Engineering taught me that a correct model only matters if
-        it can survive contact with a real product, organization, and user.
-      </p>
-    </div>
-    <div>
-      <p class="meta">Label · --font-pixel · Press Start 2P</p>
-      <Eyebrow>Field 1/5 Higgs</Eyebrow>
-    </div>
-  </div>
-</section>
-
-<section class="row" aria-labelledby="layout">
-  <Eyebrow as="h2" id="layout">
-    Layout
-  </Eyebrow>
-  <div>
-    <p class="note">
-      One column holds every page. Spacing steps from a four-pixel base.
-    </p>
-    <ol class="scale">
-      {spacing.map((token) => (
-        <li>
-          <code>{token}</code>
-          <div style={`width: var(${token})`} aria-hidden="true" />
-          <span data-value={token} />
-        </li>
-      ))}
-    </ol>
-    <dl class="widths">
-      {widths.map((width) => (
-        <div>
-          <dt>{width.name}</dt>
-          <dd>
-            <code>{width.token}</code> <span data-value={width.token} />
-          </dd>
-        </div>
-      ))}
-    </dl>
-  </div>
-</section>
-
-<section class="row" aria-labelledby="components">
-  <Eyebrow as="h2" id="components">
-    Components
-  </Eyebrow>
-  <div class="components">
-    <article>
-      <h3>Button</h3>
-      <div class="sample">
-        <Button variant="primary">Primary action</Button>
-        <Button>Secondary action</Button>
-        <Button variant="quiet">Quiet action</Button>
-      </div>
-      <div class="sample">
-        <Button size="small">Small</Button>
-        <Button disabled>Disabled</Button>
-        <Button loading>Saving</Button>
-      </div>
-    </article>
-    <article>
-      <h3>Badge</h3>
-      <div class="sample">
-        <Badge>ai</Badge>
-        <Badge tone="neutral">engineering</Badge>
-        <Badge size="medium">medium</Badge>
-      </div>
-    </article>
-    <article>
-      <h3>Eyebrow and divider</h3>
-      <Eyebrow>Background</Eyebrow>
-      <Divider class="sample-divider" decorative={false} />
-      <p class="note">
-        An eyebrow labels a section. A divider separates two of them.
-      </p>
-    </article>
-    <article>
-      <h3>Post list</h3>
-      <PostList posts={posts} />
-    </article>
-  </div>
-</section>
-
-<section class="row" aria-labelledby="content">
-  <Eyebrow as="h2" id="content">
-    Content
-  </Eyebrow>
-  <div class="components">
-    <article>
-      <h3>Use</h3>
-      <blockquote>
-        “Engineering leader and PhD economist who builds AI-native
-        organizations.”
-      </blockquote>
-      <p class="note">Specific role, concrete verb, measured confidence.</p>
-    </article>
-    <article>
-      <h3>Avoid</h3>
-      <blockquote>
-        “Revolutionizing the future with game-changing AI solutions!”
-      </blockquote>
-      <p class="note">
-        Generic claims, inflated language, and punctuation doing the work.
-      </p>
-    </article>
-  </div>
-</section>
+<Fragment set:html={html} />
 
 <script>
   // Print each token's value from the stylesheet, so the page cannot drift
@@ -206,24 +248,23 @@ const posts = (await getPosts()).slice(0, 3);
       .trim();
   }
 </script>
-
-<style>
-  .lede {
+<style is:global>
+  :where(.showcase) .lede {
     margin-bottom: var(--space-6);
     color: var(--color-text-secondary);
   }
 
-  .note {
+  :where(.showcase) .note {
     max-width: 62ch;
     color: var(--color-text-secondary);
     font-size: var(--text-small);
   }
 
-  code {
+  :where(.showcase) code {
     font-family: var(--font-mono);
   }
 
-  .swatches {
+  :where(.showcase) .swatches {
     display: grid;
     margin: var(--space-5) 0 0;
     padding: 0;
@@ -232,36 +273,36 @@ const posts = (await getPosts()).slice(0, 3);
     list-style: none;
   }
 
-  .swatch {
+  :where(.showcase) .swatch {
     height: 3.5rem;
     margin-bottom: var(--space-2);
     border: var(--line-width) solid var(--color-border-hover);
   }
 
-  .swatches code,
-  .swatches li > span {
+  :where(.showcase) .swatches code,
+  :where(.showcase) .swatches li > span {
     display: block;
     color: var(--color-text-muted);
     font-size: var(--text-small);
   }
 
-  .specimens,
-  .components {
+  :where(.showcase) .specimens,
+  :where(.showcase) .components {
     display: grid;
     gap: var(--space-6);
   }
 
-  .meta {
+  :where(.showcase) .meta {
     margin-bottom: var(--space-2);
     color: var(--color-text-muted);
     font-size: var(--text-small);
   }
 
-  .specimen-heading {
+  :where(.showcase) .specimen-heading {
     margin: 0;
   }
 
-  .specimen-prose {
+  :where(.showcase) .specimen-prose {
     max-width: var(--reading-width);
     color: var(--color-text-secondary);
     font-family: var(--font-prose);
@@ -269,13 +310,13 @@ const posts = (await getPosts()).slice(0, 3);
     line-height: 1.75;
   }
 
-  .scale {
+  :where(.showcase) .scale {
     margin: var(--space-5) 0;
     padding: 0;
     list-style: none;
   }
 
-  .scale li {
+  :where(.showcase) .scale li {
     display: grid;
     padding: var(--space-1) 0;
     grid-template-columns: 10ch 6rem minmax(0, 1fr);
@@ -285,52 +326,52 @@ const posts = (await getPosts()).slice(0, 3);
     font-size: var(--text-small);
   }
 
-  .scale div {
+  :where(.showcase) .scale div {
     height: var(--space-2);
     background: var(--color-accent);
   }
 
-  .widths {
+  :where(.showcase) .widths {
     margin: 0;
     color: var(--color-text-muted);
     font-size: var(--text-small);
   }
 
-  .widths div {
+  :where(.showcase) .widths div {
     display: flex;
     gap: var(--space-4);
   }
 
-  .widths dt {
+  :where(.showcase) .widths dt {
     flex: 0 0 10ch;
   }
 
-  .widths dd {
+  :where(.showcase) .widths dd {
     margin: 0;
   }
 
-  .components h3 {
+  :where(.showcase) .components h3 {
     margin-bottom: var(--space-3);
     color: var(--color-text-muted);
     font-size: var(--text-small);
   }
 
-  .sample {
+  :where(.showcase) .sample {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3);
   }
 
-  .sample + .sample {
+  :where(.showcase) .sample + .sample {
     margin-top: var(--space-3);
   }
 
-  .components :global(.sample-divider) {
+  :where(.showcase) .components .sample-divider {
     margin: var(--space-3) 0;
   }
 
-  blockquote {
+  :where(.showcase) blockquote {
     margin: 0 0 var(--space-3);
     padding-left: var(--space-4);
     border-left: var(--focus-width) solid var(--color-edge);

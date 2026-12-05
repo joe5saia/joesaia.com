@@ -1,28 +1,37 @@
 ---
+import { renderView } from "../lib/render-view.ts";
 const links = [
   { href: "https://github.com/joe5saia/", label: "github" },
   { href: "https://www.linkedin.com/in/joe-saia/", label: "linkedin" },
   { href: "/rss.xml", label: "rss" },
   { href: "mailto:joe5saia@gmail.com", label: "email" },
 ];
+const html = await renderView("Footer", (h) =>
+  h.footer
+    .class("site-footer")
+    .children(
+      h.nav
+        .attrs({ "aria-label": "Elsewhere" })
+        .children(
+          links.map((link) =>
+            h.a
+              .class("quiet-link")
+              .attrs({ href: link.href })
+              .children(link.label),
+          ),
+        ),
+    ),
+);
 ---
 
-<footer class="site-footer">
-  <nav aria-label="Elsewhere">
-    {links.map((link) => (
-      <a class="quiet-link" href={link.href}>
-        {link.label}
-      </a>
-    ))}
-  </nav>
-</footer>
+<Fragment set:html={html} />
 
-<style>
+<style is:global>
   .site-footer {
     margin-top: var(--space-8);
   }
 
-  nav {
+  :where(.site-footer) nav {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-5);

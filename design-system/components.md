@@ -1,6 +1,6 @@
 # Components
 
-Components are Astro primitives under `design-system/components/` or established
+Components are Effect UI view functions under `design-system/components/` or established
 site compositions under `src/components/`. Add a component only when a real page
 needs the pattern or when it removes meaningful duplication.
 
@@ -8,13 +8,13 @@ needs the pattern or when it removes meaningful duplication.
 
 | Component      | Location                                 | Status           | Purpose                                                          |
 | -------------- | ---------------------------------------- | ---------------- | ---------------------------------------------------------------- |
-| Button         | `design-system/components/Button.astro`  | Stable           | Navigation and actions in primary, secondary, and quiet variants |
-| Badge          | `design-system/components/Badge.astro`   | Stable           | Compact article metadata and tags                                |
-| Eyebrow        | `design-system/components/Eyebrow.astro` | Stable           | Section label in pixel type                                      |
-| Divider        | `design-system/components/Divider.astro` | Stable           | Horizontal or vertical structural separation                     |
+| Button         | `design-system/components/primitives.ts` | Stable           | Navigation and actions in primary, secondary, and quiet variants |
+| Badge          | `design-system/components/primitives.ts` | Stable           | Compact article metadata and tags                                |
+| Eyebrow        | `design-system/components/primitives.ts` | Stable           | Section label in pixel type                                      |
+| Divider        | `design-system/components/primitives.ts` | Stable           | Horizontal or vertical structural separation                     |
 | Header         | `src/components/Header.astro`            | Site composition | Pixel ball, wordmark, and primary navigation                     |
 | Footer         | `src/components/Footer.astro`            | Site composition | Links elsewhere: GitHub, LinkedIn, RSS, email                    |
-| Post list      | `src/components/PostList.astro`          | Site composition | Dates and titles of posts, one per line                          |
+| Post list      | `src/components/PostList.ts`             | Site composition | Dates and titles of posts, one per line                          |
 | Field game     | `src/components/FieldGame.astro`         | Site composition | Symmetry Breaker, behind the ball on the home page               |
 | Quality layers | `src/components/QualityLayers.astro`     | Content-specific | Interactive defect-rate model for one post                       |
 | Survival chart | `src/components/SurvivalTo80Chart.astro` | Content-specific | Accessible data visualization with text/table equivalent         |
@@ -37,14 +37,13 @@ button otherwise.
 | `target`, `rel` | `string`                        | —           | Anchor only; pair `_blank` with `noopener`          |
 | `ariaLabel`     | `string`                        | —           | Use only when the visible label is insufficient     |
 
-```astro
-<Button href="mailto:joe5saia@gmail.com" variant="primary">
-  Email Joe
-</Button>
-
-<Button type="submit" loading={isSaving}>
-  Save changes
-</Button>
+```ts
+Button(
+  h,
+  { href: "mailto:joe5saia@gmail.com", variant: "primary" },
+  "Email Joe",
+);
+Button(h, { type: "submit", loading: isSaving }, "Save changes");
 ```
 
 Use primary once per decision group. Use secondary for adjacent alternatives and
@@ -62,7 +61,7 @@ handlers.
 | `tone`   | `accent \| neutral` | `accent` |
 | `size`   | `small \| medium`   | `small`  |
 
-An empty default slot renders nothing. If content becomes interactive, use a
+An empty label renders nothing. If content becomes interactive, use a
 button or link rather than expanding Badge's contract.
 
 ## Eyebrow
@@ -76,13 +75,11 @@ type is hard to read in a sentence.
 | `as`     | `p \| span \| h2 \| h3` | `p`     | Use a heading when it names a section |
 | `id`     | `string`                | —       | For `aria-labelledby`                 |
 
-```astro
-<section class="row" aria-labelledby="work">
-  <Eyebrow as="h2" id="work">
-    Work
-  </Eyebrow>
-  …
-</section>
+```ts
+h.section
+  .class("row")
+  .attr("aria-labelledby", "work")
+  .children(Eyebrow(h, { as: "h2", id: "work" }, "Work"), workHistory);
 ```
 
 ## Divider

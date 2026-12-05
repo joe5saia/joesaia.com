@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FieldGame from "../components/FieldGame.astro";
-import PostList from "../components/PostList.astro";
+import { PostList } from "../components/PostList.ts";
+import { renderView } from "../lib/render-view.ts";
 import { getPosts } from "../lib/posts.ts";
 
 const posts = await getPosts();
@@ -12,6 +13,18 @@ const pitch =
   "Engineering leader and PhD economist who builds AI-native organizations.";
 const canonical = new URL("/", Astro.site).toString();
 const personId = `${canonical}#person`;
+
+const writing = await renderView("Home", (h) =>
+  h.div.children(
+    h.h1.class("pitch").children(pitch),
+    h.h2.class("heading heading--section").children("Writing"),
+    PostList(h, { posts: latest }),
+    h.a
+      .class("quiet-link more")
+      .attr("href", "/writing/")
+      .children(`all ${posts.length} posts`),
+  ),
+);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -55,13 +68,7 @@ const jsonLd = {
     <FieldGame />
   </div>
 
-  <h1 class="pitch">{pitch}</h1>
-
-  <h2 class="heading heading--section">Writing</h2>
-  <PostList posts={latest} />
-  <a class="quiet-link more" href="/writing/">
-    all {posts.length} posts
-  </a>
+  <Fragment set:html={writing} />
 </BaseLayout>
 
 <style>
@@ -72,12 +79,12 @@ const jsonLd = {
     border-bottom: var(--line-width) solid var(--color-border);
   }
 
-  .pitch {
+  :global(.pitch) {
     max-width: 60ch;
     font-weight: 400;
   }
 
-  .more {
+  :global(.more) {
     display: inline-block;
     margin-top: var(--space-4);
   }
