@@ -2,12 +2,17 @@
 import { renderView } from "../lib/render-view.ts";
 // Symmetry Breaker: a small game about a field rolling in its potential.
 // src/game/field-game.ts drives this markup; src/game/stages.ts is the physics.
-const gaugeCells = 6;
+const gaugeCells = 8;
 const html = await renderView("FieldGame", (h) =>
   h.el("field-game").children(
     h.div.class("hud").children(
       h.span.attrs({ "data-stage": "" }),
-      h.span.class("time").attrs({ "data-time": "" }),
+      h.span
+        .class("time")
+        .children(
+          h.span.attrs({ "data-time": "" }),
+          h.span.class("best").attrs({ "data-best": "" }),
+        ),
       h.span.class("gauge").children(
         h.span.attrs({ "data-gauge": "" }),
         h.span
@@ -23,7 +28,7 @@ const html = await renderView("FieldGame", (h) =>
     h.canvas.attrs({
       role: "img",
       "aria-label":
-        "A ball, the field, resting on a pixel-art potential energy curve. A flag marks the vacuum to reach.",
+        "A ball, the field, rolling on a pixel-art potential energy curve. A flag marks where to bring it to rest.",
     }),
     h.div.class("foot").children(
       h.p.attrs({ "data-message": "", "aria-live": "polite" }),
@@ -125,12 +130,41 @@ const html = await renderView("FieldGame", (h) =>
     background: currentColor;
   }
 
+  /* The cells to stop the bar in: gold, with a heavier outline. */
+  :where(field-game) .bar i.goal {
+    border-width: 2px;
+    color: var(--fg-ball);
+  }
+
+  :where(field-game) .best:not(:empty) {
+    margin-left: 1.2em;
+  }
+
   :where(field-game) canvas {
     display: block;
     width: 100%;
-    height: clamp(150px, 36vw, 260px);
+    /* No taller than half a short screen, such as a phone on its side. */
+    height: clamp(150px, min(36vw, 50vh), 260px);
     background: var(--fg-sky);
     image-rendering: pixelated;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* During a run each half of the playfield pushes, so a touch on it must not
+     scroll the page or select it. */
+  :where(field-game[data-running]) canvas {
+    touch-action: none;
+  }
+
+  /* A long press must not select the game's text or open a menu on it: during
+     a run anywhere in the game, and at any time on the readout and the
+     buttons. Safari needs the prefix. */
+  :where(field-game[data-running]),
+  :where(field-game) .hud,
+  :where(field-game) .controls {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
   }
 
   :where(field-game) .foot {
@@ -167,11 +201,12 @@ const html = await renderView("FieldGame", (h) =>
     text-transform: inherit;
     cursor: pointer;
     touch-action: none;
-    user-select: none;
-    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  :where(field-game) button:active {
+  /* A pad is lit while it pushes, whatever the browser thinks is pressed. */
+  :where(field-game) button:not([data-push]):active,
+  :where(field-game) button.held {
     background: var(--fg-text);
     color: var(--fg-sky);
   }
@@ -191,16 +226,78 @@ const html = await renderView("FieldGame", (h) =>
     display: none;
   }
 
-  /* On a phone the push buttons sit under each thumb. */
-  @media (max-width: 520px) {
+  /* On a phone, or any touch screen, the two pads fill the row under the
+     playfield, one for each thumb, and the message sits below them, so they
+     stay where they are when the message changes. */
+  @media (max-width: 520px), (pointer: coarse) {
+    :where(field-game) canvas {
+      height: clamp(180px, min(56vw, 50vh), 260px);
+    }
+
+    :where(field-game) .foot {
+      align-content: flex-start;
+      min-height: 160px;
+    }
+
     :where(field-game) .controls {
+      order: -1;
       flex: 1 0 100%;
-      justify-content: space-between;
     }
 
     :where(field-game) .controls button {
-      min-width: 64px;
-      min-height: 56px;
+      min-height: 64px;
+    }
+
+    :where(field-game) [data-push] {
+      flex: 1;
+    }
+  }
+
+  /* On a narrow screen the readout is two rows that never wrap, so the
+     playfield does not move from one field to the next. */
+  @media (max-width: 520px) {
+    :where(field-game) .hud {
+      display: grid;
+      grid-template: "stage stage time" "gauge best mute" / auto 1fr auto;
+      gap: 4px 12px;
+      white-space: nowrap;
+    }
+
+    :where(field-game) .time {
+      display: contents;
+    }
+
+    :where(field-game) [data-stage] {
+      grid-area: stage;
+    }
+
+    :where(field-game) [data-time] {
+      grid-area: time;
+      justify-self: end;
+    }
+
+    :where(field-game) .best {
+      grid-area: best;
+      justify-self: end;
+    }
+
+    :where(field-game) .gauge {
+      grid-area: gauge;
+    }
+
+    :where(field-game) .mute {
+      grid-area: mute;
+    }
+
+    :where(field-game) .foot {
+      min-height: 204px;
+    }
+  }
+
+  /* The narrowest phones have no room for the best time: the result says it. */
+  @media (max-width: 340px) {
+    :where(field-game) .best {
+      display: none;
     }
   }
 

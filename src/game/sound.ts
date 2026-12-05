@@ -11,6 +11,18 @@ export const TUNES = {
   ],
   pushLeft: [[98, 0.05]],
   pushRight: [[131, 0.05]],
+  // The field ran into the end of the stage.
+  bump: [[65, 0.07]],
+  // A flag appeared.
+  reveal: [
+    [659, 0.05],
+    [988, 0.09],
+  ],
+  // A flag went up, with more to raise in this stage.
+  flag: [
+    [784, 0.06],
+    [1047, 0.1],
+  ],
   clear: [
     [523, 0.09],
     [659, 0.09],

@@ -84,6 +84,8 @@ const html = await renderView("Header", (h) =>
     const toggle = () => {
       panel.hidden = !panel.hidden;
       button.setAttribute("aria-expanded", String(!panel.hidden));
+      // On a short screen, such as a phone on its side, bring the panel up.
+      if (!panel.hidden) panel.scrollIntoView({ block: "nearest" });
     };
     button.addEventListener("click", toggle);
     if (location.hash === "#play") toggle();

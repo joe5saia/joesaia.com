@@ -115,8 +115,11 @@ sprite, and only two things move outside the game:
   and lifts one sprite pixel; a press sets it down. It is the only element that
   moves on hover, because it is the only control that does not look like one.
 
-The game animates only after the reader starts it. Reduced motion stops the hop
-and the blink.
+The game moves only once the reader has opened it, and in the same steps: the
+ground reshapes from one field to the next, a push throws dust, a wall or a
+failed attempt shakes the picture one pixel, and the stars fly apart while space
+inflates. Reduced motion stops the hop and the blink, and in the game everything
+but the field itself.
 
 ## Iconography and imagery
 
