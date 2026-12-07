@@ -93,12 +93,15 @@ Run these checks on the branch, and read the output of each:
    ```sh
    node_modules/.bin/astro preview --port 4329 >/tmp/astro-preview.log 2>&1 &
    for path in / /writing/ /projects/ /resume/ /contact/ /pecia/ /design-system/ /rss.xml /sitemap-index.xml /wasm/quality-model.wasm; do
+     if [ ! -e "dist$path" ] && awk -v p="$path" '$1 == p { found = 1 } END { exit !found }' public/_redirects; then
+       echo "skip $path (only a public/_redirects rule, which astro preview does not serve)"; continue
+     fi
      curl -fsS -o /dev/null --retry 10 --retry-connrefused --retry-delay 1 "http://localhost:4329$path" && echo "ok $path" || echo "FAIL $path"
    done
    kill $(lsof -ti tcp:4329)
    ```
 
-   Each path must print `ok`. For an update of `astro`, `tailwindcss`, `@tailwindcss/*` or `@astrojs/*`, also take screenshots of `/` and one post under `/writing/` with `agent-browser` on the branch and on `origin/main`, and compare them.
+   Each path must print `ok` or `skip`. A skipped path is a Cloudflare redirect; the prod smoke check of step 6 checks it. For an update of `astro`, `tailwindcss`, `@tailwindcss/*` or `@astrojs/*`, also take screenshots of `/` and one post under `/writing/` with `agent-browser` on the branch and on `origin/main`, and compare them.
 
 3. For a GitHub Actions update, the CI run of the pull request is the smoke check. Its `check` job uses each action that the `deploy` job uses except `cloudflare/wrangler-action`; for an update of that action, read its release notes for changes to the `apiToken`, `accountId` and `command` inputs.
 4. Wait until each check on the head commit of the pull request has passed: `gh pr checks <n> --watch`.
@@ -148,7 +151,7 @@ gh run list --workflow deploy-pages.yml --branch main --limit 3
 gh run watch <run id> --exit-status
 ```
 
-Then smoke-check prod: each path of step 4 on `https://joesaia.com` must answer 200 (`curl -fsS -o /dev/null https://joesaia.com<path>`).
+Then smoke-check prod: each path of step 4 on `https://joesaia.com` must answer 200, or 301 for a `public/_redirects` path (`curl -fsS -o /dev/null https://joesaia.com<path>`).
 
 When a job or the prod smoke check fails, ask Joe immediately. Give the job that failed, and the log of the failed step: `gh run view <run id> --log-failed`. Do not push to main. Do not run the deploy again.
 
