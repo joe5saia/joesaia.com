@@ -21,13 +21,13 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.18",
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
     "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82",
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.13",
-    "effect": "4.1.4",
+    "astro": "^7.4.14",
+    "effect": "4.2.0",
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {
@@ -38,6 +38,6 @@
     "oxlint": "1.96.0",
     "tsrs": "7.1.0-beta.tsrs6",
     "typescript": "7.1.0-beta",
-    "wrangler": "^4.169.0"
+    "wrangler": "^4.171.0"
   }
 }
