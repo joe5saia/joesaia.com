@@ -36,7 +36,7 @@
     "@cloudflare/oxlint-config": "0.2.0",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
-    "tsrs": "7.1.0-beta.tsrs6",
+    "tsrs": "7.1.0-beta.tsrs9",
     "typescript": "7.1.0-beta",
     "wrangler": "^4.171.0"
   }
