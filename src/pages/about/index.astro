@@ -46,23 +46,14 @@ const history = [
 const html = await renderView("About", (h) =>
   h.div.class("about-page").children(
     h.h1.class("heading").children("About"),
-    h.section
-      .class("row")
-      .attrs({ "aria-labelledby": "interests" })
+    h.div
+      .class("intro")
       .children(
-        Eyebrow(h, { as: "h2", id: "interests" }, "Interests"),
-        h.p.children(
-          "Economics taught me to make assumptions explicit and separate signal from noise. Engineering taught me that a correct model only matters if it can survive contact with a real product, organization, and user. The work I enjoy most sits at those boundaries: technically difficult, operationally important, and too ambiguous for any one discipline to solve alone.",
-        ),
-      ),
-    h.section
-      .class("row")
-      .attrs({ "aria-labelledby": "background" })
-      .children(
-        Eyebrow(h, { as: "h2", id: "background" }, "Background"),
-        h.p.children(
-          "I have 15 years of software and data experience across startups, healthtech, AI, and the public sector, as well as a PhD in economics. I studied physics and economics at Rensselaer, started as a data engineer at the Federal Reserve, and went deep on Bayesian methods and causal inference at Columbia. Since then I have built data pipelines at Revelio Labs, grown from an individual contributor into a leader at Perry Health, and led a 26-person engineering organization at Rhythm Management Group. I now run Unhistoric Acts Foundation, which builds Town Crier.",
-        ),
+        h.p
+          .class("copy")
+          .children(
+            "My career has taken me from the public sector to academia, startups, and growth-stage, private-equity-backed companies, working where engineering, research, and data science meet. At every step, I have built and used data to inform decisions, from helping clinicians decide faster and more accurately to shedding light on how the FOMC could operate better. Throughout, I have worked independently on hard problems and found unusual ways to bring software to bear on them. I have led teams and organizations, pushing them to succeed at ever higher levels while doing the necessary low-level work alongside everyone else. Most recently, I have been exploring AI-native engineering, building projects that range from civic tech to an iOS app to a coordinator for a swarm of AI research agents.",
+          ),
       ),
     h.section
       .class("row")
@@ -115,6 +106,10 @@ const html = await renderView("About", (h) =>
 </BaseLayout>
 
 <style is:global>
+  :where(.about-page) .intro {
+    padding-bottom: var(--space-6);
+  }
+
   :where(.about-page) .row > p {
     max-width: 62ch;
   }
