@@ -2,7 +2,7 @@
 title: "Life on Cruise Control"
 date: 2026-05-20
 summary: "Don't live your life on cruise control"
-featured: true
+featured: false
 ---
 
 A striking feature of modern living is how comfortable you can be without being intentional. This applies everywhere, from second to second, day to day, year to year, and decade to decade. You can spend all the seconds in a day scrolling through social media with little thought, and you can spend an entire successful career, from kindergarten to retirement, working hard at reaching the next milestone without ever actively choosing it.

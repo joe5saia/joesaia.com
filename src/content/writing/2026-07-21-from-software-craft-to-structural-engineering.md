@@ -3,7 +3,7 @@ title: "From Software Craft to Structural Engineering"
 date: 2026-07-21
 summary: "When AI makes implementation cheap, software engineering shifts toward domain modeling, repeatable patterns, and systems designed to be dependable by construction."
 tags: ["AI", "Software Engineering", "Architecture"]
-featured: true
+featured: false
 draft: false
 ---
 

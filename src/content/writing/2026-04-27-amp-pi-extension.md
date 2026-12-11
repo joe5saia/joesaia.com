@@ -3,7 +3,7 @@ title: "Amp inspired Agents.md docs Pi Extension"
 date: 2026-04-22
 summary: "Import Amps scoped documentation functionality into Pi"
 tags: ["Workflows", "Pi"]
-featured: true
+featured: false
 ---
 
 I've been trying to seriously use [Pi](http://pi.dev) more lately as my daily agent harness driver. I'm someone who has always used base Vim with dreams of customizing it but typically end up using whatever comes out of the box. Pi scratches that same itch for me.

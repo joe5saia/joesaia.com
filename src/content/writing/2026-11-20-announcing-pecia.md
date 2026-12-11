@@ -2,7 +2,7 @@
 title: "Announcing Pecia"
 date: 2026-11-20
 summary: "An agent-native, markdown-based knowledge base built on Cloudflare Artifacts"
-featured: false
+featured: true
 draft: false
 ---
 
