@@ -29,6 +29,8 @@ const projects = defineCollection({
       highlights: z.array(z.string()),
       /** Position on the projects page. Entries without it are not listed. */
       order: z.number().int().positive().optional(),
+      /** Shown on the home page too. */
+      featured: z.boolean().optional().default(false),
       /** A screenshot for the projects page, with its alt text. */
       image: image().optional(),
       imageAlt: z.string().optional(),

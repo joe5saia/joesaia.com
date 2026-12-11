@@ -1,6 +1,6 @@
 ---
 name: "Town Crier"
-type: "Civic tech · Public archive"
+type: "Civic public archive · ETL, RAG, MCP"
 stack: ["TypeScript", "Effect", "Cloudflare", "MCP"]
 website: "https://towncrierarchive.org/"
 image: "../../assets/projects/towncrier.webp"
@@ -10,6 +10,7 @@ highlights:
   - "Full-text search across more than 16,000 records, filtered by public body, record type, and meeting date."
   - "Covers West Orange, NJ and South Portland, ME, with public access for AI agents and a live archive health report."
 order: 2
+featured: true
 portfolio:
   summary: "Public records. Preserved, searchable, traceable."
   engineering: "Separate preservation from indexing. New text is staged against an immutable document revision and becomes searchable only when indexing completes. The previous indexed revision stays available during processing, keeping search tied to a complete, traceable version of the source."

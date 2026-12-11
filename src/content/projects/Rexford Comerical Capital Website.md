@@ -1,6 +1,6 @@
 ---
 name: "Rexford Commercial Capital"
-type: "Client website · Small business"
+type: "Client website · Astro, Cloudflare"
 stack: ["Hugo", "TypeScript", "Cloudflare"]
 repo: "https://github.com/joe5saia/rexford_cc_website"
 website: "https://rexfordcommercialcapital.com/"
@@ -10,7 +10,7 @@ highlights:
   - "A fast, tailor-built site structured around how customers evaluate real estate and business financing."
   - "Site design and custom imagery across the full experience, delivered in a three-week engagement."
   - "Saves the business $800 per year in hosting fees."
-order: 3
+order: 5
 portfolio:
   summary: "From a financing question to a qualified conversation."
   engineering: "Keep the website static; put the operational work at the edge. Inquiries are saved before email delivery, and domain-specific routing reuses the same service content."

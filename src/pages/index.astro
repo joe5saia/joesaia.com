@@ -10,6 +10,8 @@ const posts = await getPosts();
 // The home page lists the featured posts; /writing/ lists all of them.
 const featured = posts.filter((post) => post.data.featured);
 const projects = await getProjects();
+// The home page shows the featured projects; /projects/ lists all of them.
+const featuredProjects = projects.filter((project) => project.data.featured);
 
 const pitch =
   "Engineering leader and PhD economist who builds AI-native organizations.";
@@ -21,7 +23,7 @@ const home = await renderView("Home", (h) => {
     .class("cards")
     .attr("aria-labelledby", "projects-heading")
     .children(
-      projects.map(({ id, data, image }) =>
+      featuredProjects.map(({ id, data, image }) =>
         h.li.class("project-card").children(
           h.a.attrs({ href: `/projects/#${id}` }).children(
             image

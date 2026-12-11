@@ -1,6 +1,6 @@
 ---
 name: "Proof & Paper"
-type: "Product · Web and iOS"
+type: "Cocktail recipe book · iOS, MCP"
 stack: ["SwiftUI", "React", "TypeScript", "Cloudflare"]
 website: "https://mixstamp.com/"
 appStore: "https://apps.apple.com/us/app/proof-paper/id6802664190"
@@ -11,6 +11,7 @@ highlights:
   - "Stamp the day you made a drink and leave a tasting note while it is fresh."
   - "Search by ingredient, browse favorites, and return to recent pours."
 order: 1
+featured: true
 portfolio:
   summary: "Find, save, and track your favorite cocktails."
   engineering: "Build a fast, responsive, offline-first iOS client with AI-assistant access through MCP."

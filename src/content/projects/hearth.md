@@ -1,6 +1,6 @@
 ---
 name: "Hearth"
-type: "Household product · Applied AI"
+type: "AI-native meal planner · Web, MCP"
 stack: ["React", "TypeScript", "Cloudflare", "MCP"]
 repo: "https://github.com/joe5saia/hearth"
 image: "../../assets/projects/hearth.webp"
@@ -9,7 +9,8 @@ highlights:
   - "A connected recipe library, weekly meal planner, grocery catalog, and shopping list with duplicate-aware recipe-to-list selection."
   - "AI-assisted ingredient matching pipeline with Jev AI: normalize recipe text, retrieve catalog candidates, review suggestions, and save reusable matches."
   - "An OAuth-protected Model Context Protocol (MCP) server lets external AI assistants use the same household data and validation as the website."
-order: 4
+order: 3
+featured: true
 portfolio:
   summary: "Household meal planning made easy."
   engineering: "Use AI to reduce the friction of meal planning, with a simple workflow for choosing meals, planning the week, shopping for ingredients, and cooking."
