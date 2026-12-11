@@ -1,34 +1,21 @@
 ---
 import { renderView } from "../../lib/render-view.ts";
 import { Markdown, MarkdownParser } from "@effect/ui/html";
-import { getImage } from "astro:assets";
-import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getProjects } from "../../lib/projects.ts";
 
-// A project is listed when its entry has an `order`.
-const listed = (await getCollection("projects"))
-  .flatMap((project) =>
-    project.data.order ? [{ ...project, order: project.data.order }] : [],
-  )
-  .sort((a, b) => a.order - b.order);
-
-const projects = await Promise.all(
-  listed.map(async (project) => {
-    const { website, appStore, repo } = project.data;
-    return {
-      ...project,
-      description: MarkdownParser.parseMarkdown(project.body ?? ""),
-      image:
-        project.data.image &&
-        (await getImage({ src: project.data.image, widths: [400, 800] })),
-      links: [
-        website && { href: website, label: new URL(website).hostname },
-        appStore && { href: appStore, label: "App Store" },
-        repo && { href: repo, label: "GitHub" },
-      ].filter((link) => link !== undefined && link !== ""),
-    };
-  }),
-);
+const projects = (await getProjects()).map((project) => {
+  const { website, appStore, repo } = project.data;
+  return {
+    ...project,
+    description: MarkdownParser.parseMarkdown(project.body ?? ""),
+    links: [
+      website && { href: website, label: new URL(website).hostname },
+      appStore && { href: appStore, label: "App Store" },
+      repo && { href: repo, label: "GitHub" },
+    ].filter((link) => link !== undefined && link !== ""),
+  };
+});
 const html = await renderView("Projects", (h) =>
   h.div.class("projects-page").children(
     h.h1.class("heading").children("Projects"),
@@ -41,7 +28,7 @@ const html = await renderView("Projects", (h) =>
       projects.map(({ id, data, links, description, image }) =>
         h.article
           .class("card")
-          .attrs({ "aria-labelledby": `${id}-name` })
+          .attrs({ id, "aria-labelledby": `${id}-name` })
           .children(
             image
               ? h.img.class("shot").attrs({

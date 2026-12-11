@@ -4,27 +4,67 @@ import FieldGame from "../components/FieldGame.astro";
 import { PostList } from "../components/PostList.ts";
 import { renderView } from "../lib/render-view.ts";
 import { getPosts } from "../lib/posts.ts";
+import { getProjects } from "../lib/projects.ts";
 
 const posts = await getPosts();
-// The home page lists the newest posts; /writing/ lists all of them.
-const latest = posts.slice(0, 9);
+// The home page lists the featured posts; /writing/ lists all of them.
+const featured = posts.filter((post) => post.data.featured);
+const projects = await getProjects();
 
 const pitch =
   "Engineering leader and PhD economist who builds AI-native organizations.";
 const canonical = new URL("/", Astro.site).toString();
 const personId = `${canonical}#person`;
 
-const writing = await renderView("Home", (h) =>
-  h.div.children(
+const home = await renderView("Home", (h) => {
+  const cards = h.ul
+    .class("cards")
+    .attr("aria-labelledby", "projects-heading")
+    .children(
+      projects.map(({ id, data, image }) =>
+        h.li.class("project-card").children(
+          h.a.attrs({ href: `/projects/#${id}` }).children(
+            image
+              ? h.img.class("shot").attrs({
+                  src: image.src,
+                  srcset: image.srcSet.attribute,
+                  alt: data.imageAlt ?? "",
+                  sizes: "(max-width: 40rem) 100vw, 22rem",
+                  width: String(image.attributes.width),
+                  height: String(image.attributes.height),
+                  loading: "lazy",
+                  decoding: "async",
+                })
+              : h.div
+                  .class("shot shot--none")
+                  .attrs({ "aria-hidden": "true" })
+                  .children(data.name),
+            h.h3.children(data.name),
+            h.p.class("type").children(data.type),
+          ),
+        ),
+      ),
+    );
+  return h.div.children(
     h.h1.class("pitch").children(pitch),
-    h.h2.class("heading heading--section").children("Writing"),
-    PostList(h, { posts: latest }),
+    h.div
+      .class("projects")
+      .children(
+        h.h2.id("projects-heading").class("heading").children("Projects"),
+        cards,
+        h.a
+          .class("quiet-link more")
+          .attr("href", "/projects/")
+          .children(`all ${projects.length} projects`),
+      ),
+    h.h2.class("heading heading--section").children("Featured writing"),
+    PostList(h, { posts: featured }),
     h.a
       .class("quiet-link more")
       .attr("href", "/writing/")
       .children(`all ${posts.length} posts`),
-  ),
-);
+  );
+});
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -68,7 +108,7 @@ const jsonLd = {
     <FieldGame />
   </div>
 
-  <Fragment set:html={writing} />
+  <Fragment set:html={home} />
 </BaseLayout>
 
 <style>
@@ -87,5 +127,62 @@ const jsonLd = {
   :global(.more) {
     display: inline-block;
     margin-top: var(--space-4);
+  }
+
+  :global(.projects) {
+    margin-top: var(--space-7);
+  }
+
+  :global(.projects .heading) {
+    margin-bottom: var(--space-4);
+  }
+
+  /* Two columns on a laptop or desktop, one on a phone. */
+  :global(.projects .cards) {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-6) var(--space-5);
+    list-style: none;
+  }
+
+  :global(.project-card a) {
+    display: block;
+    text-decoration: none;
+  }
+
+  :global(.project-card .shot) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--line-width) solid var(--color-border-hover);
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  :global(.project-card .shot--none) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-surface-raised);
+    color: var(--color-text-muted);
+    font-family: var(--font-pixel);
+    font-size: var(--text-label);
+    text-transform: uppercase;
+  }
+
+  :global(.project-card h3) {
+    margin-top: var(--space-3);
+  }
+
+  :global(.project-card a:hover h3) {
+    color: var(--color-accent);
+  }
+
+  :global(.project-card .type) {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
   }
 </style>
