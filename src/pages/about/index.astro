@@ -1,5 +1,6 @@
 ---
 import { renderView } from "../../lib/render-view.ts";
+import { person } from "../../lib/person.ts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
   Button,
@@ -99,8 +100,14 @@ const html = await renderView("About", (h) =>
 ---
 
 <BaseLayout
-  title="About — Joe Saia"
-  description="What Joe Saia likes to work on, and where he has worked: Unhistoric Acts Foundation, Rhythm Management Group, Perry Health, Revelio Labs, Columbia, and the Federal Reserve Board."
+  title="About Joe Saia — Engineering leader and PhD economist"
+  description="Joe Saia’s work in engineering, data science and civic software, his PhD in economics from Columbia University, and links to his résumé and email."
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: person.url,
+    mainEntity: person,
+  }}
 >
   <Fragment set:html={html} />
 </BaseLayout>

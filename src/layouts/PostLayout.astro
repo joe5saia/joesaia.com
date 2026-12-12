@@ -6,6 +6,7 @@ import { Badge } from "../../design-system/components/primitives.ts";
 import { renderView } from "../lib/render-view.ts";
 import type { Html } from "@effect/ui/html";
 import { formatDate } from "../lib/posts.ts";
+import { person } from "../lib/person.ts";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
@@ -14,9 +15,9 @@ interface Props {
 
 const { post } = Astro.props;
 const { title, date, summary, tags, visualization } = post.data;
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const canonical = new URL(post.data.canonical ?? Astro.url.pathname, Astro.site)
+  .href;
 const image = new URL("/social-card.png", Astro.site).toString();
-const authorId = `${new URL("/", Astro.site).toString()}#person`;
 
 const BackLink = (h: Html.H<never>) =>
   h.a
@@ -54,27 +55,26 @@ const articleJsonLd = {
   mainEntityOfPage: canonical,
   image,
   inLanguage: "en-US",
-  author: {
-    "@type": "Person",
-    "@id": authorId,
-    name: "Joe Saia",
-    url: new URL("/", Astro.site).toString(),
-  },
+  author: person,
   keywords: tags ?? [],
 };
 ---
 
-<BaseLayout title={`${title} — Joe Saia`} description={summary} type="article">
+<BaseLayout
+  title={`${title} — Joe Saia`}
+  description={summary}
+  type="article"
+  canonical={canonical}
+  jsonLd={articleJsonLd}
+  noindex={post.data.draft}
+>
   <Fragment slot="head">
+    <meta name="author" content={person.name} />
+    <link rel="author" href={person.url} />
     <meta property="article:published_time" content={date.toISOString()} />
     {tags?.map((tag: string) => (
       <meta property="article:tag" content={tag} />
     ))}
-    <script
-      is:inline
-      type="application/ld+json"
-      set:html={JSON.stringify(articleJsonLd)}
-    />
   </Fragment>
 
   <article>

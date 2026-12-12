@@ -68,7 +68,18 @@ const html = await renderView("Projects", (h) =>
 ---
 
 <BaseLayout
-  title="Projects — Joe Saia"
+  title="Software projects, civic tools and client websites — Joe Saia"
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Joe Saia’s projects",
+    itemListElement: projects.map(({ id, data }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: data.name,
+      url: new URL(`/projects/#${id}`, Astro.site).href,
+    })),
+  }}
   description={`${projects.map((project) => project.data.name).join(", ")}: products, civic tools, and client websites designed and built end to end by Joe Saia.`}
 >
   <Fragment set:html={html} />

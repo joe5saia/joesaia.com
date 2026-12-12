@@ -16,8 +16,20 @@ const html = await renderView("Writing", (h) =>
 ---
 
 <BaseLayout
-  title="Writing — Joe Saia"
+  title="Writing on coding agents and engineering leadership — Joe Saia"
   description="Posts on software delivery with coding agents, engineering leadership, and AI."
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: "Joe Saia — Writing",
+    url: new URL("/writing/", Astro.site).href,
+    blogPost: posts.map(({ id, data }) => ({
+      "@type": "BlogPosting",
+      "@id": `${new URL(data.canonical ?? `/writing/${id}/`, Astro.site).href}#article`,
+      headline: data.title,
+      datePublished: data.date.toISOString(),
+    })),
+  }}
 >
   <Fragment set:html={html} />
 </BaseLayout>

@@ -2,11 +2,14 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import type { JsonObject } from "effect/Schema";
 
 interface Props {
   title: string;
   description?: string;
   type?: "website" | "article";
+  canonical?: string;
+  jsonLd?: JsonObject;
   noindex?: boolean;
   /** The id of the panel the header's pixel ball opens. */
   gamePanel?: string;
@@ -16,11 +19,12 @@ const {
   title,
   description = "Engineering leader and PhD economist who builds AI-native organizations.",
   type = "website",
+  canonical = new URL(Astro.url.pathname, Astro.site).href,
+  jsonLd,
   noindex,
   gamePanel,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const image = new URL("/social-card.png", Astro.site).toString();
 const imageAlt =
   "Joe Saia, in pixel type, above a ball resting on a pixel-art hill between two flags";
@@ -35,6 +39,14 @@ const imageAlt =
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0d0d17" />
     <link rel="canonical" href={canonical} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    {jsonLd && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}
+      />
+    )}
 
     <!-- Open Graph -->
     <meta property="og:type" content={type} />

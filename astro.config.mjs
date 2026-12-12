@@ -15,6 +15,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      // Static HTML in public/ bypasses Astro's route discovery.
+      customPages: ["https://joesaia.com/pecia/"],
       filter: (page) =>
         !page.endsWith("/brand-assets/") && !page.endsWith("/design-system/"),
     }),

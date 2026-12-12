@@ -5,6 +5,7 @@ import { PostList } from "../components/PostList.ts";
 import { renderView } from "../lib/render-view.ts";
 import { getPosts } from "../lib/posts.ts";
 import { getProjects } from "../lib/projects.ts";
+import { person } from "../lib/person.ts";
 
 const posts = await getPosts();
 // The home page lists the featured posts; /writing/ lists all of them.
@@ -13,10 +14,8 @@ const projects = await getProjects();
 // The home page shows the featured projects; /projects/ lists all of them.
 const featuredProjects = projects.filter((project) => project.data.featured);
 
-const pitch =
-  "Engineering leader and PhD economist who builds AI-native organizations.";
+const pitch = person.description;
 const canonical = new URL("/", Astro.site).toString();
-const personId = `${canonical}#person`;
 
 const home = await renderView("Home", (h) => {
   const cards = h.ul
@@ -71,17 +70,7 @@ const home = await renderView("Home", (h) => {
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Person",
-      "@id": personId,
-      name: "Joe Saia",
-      url: canonical,
-      jobTitle: "Engineering leader",
-      sameAs: [
-        "https://github.com/joe5saia/",
-        "https://www.linkedin.com/in/joe-saia/",
-      ],
-    },
+    person,
     {
       "@type": "WebSite",
       "@id": `${canonical}#website`,
@@ -89,7 +78,7 @@ const jsonLd = {
       name: "Joe Saia",
       description: pitch,
       inLanguage: "en-US",
-      publisher: { "@id": personId },
+      publisher: { "@id": person["@id"] },
     },
   ],
 };
@@ -99,13 +88,8 @@ const jsonLd = {
   title="Joe Saia — Engineering leader and PhD economist"
   description={pitch}
   gamePanel="game"
+  jsonLd={jsonLd}
 >
-  <script
-    slot="head"
-    is:inline
-    type="application/ld+json"
-    set:html={JSON.stringify(jsonLd)}
-  />
   <div id="game" class="game" hidden>
     <FieldGame />
   </div>
