@@ -18,11 +18,12 @@ updates:
     cooldown:
       default-days: 3
     ignore:
-      # TypeScript's nightlies (7.1.0-dev.<date>, npm tag `next`) rank above
-      # 7.1.0-beta, the pinned release, and below 7.1.0-rc. Follow the beta, RC
-      # and stable releases only. Move the range along with the next pre-release.
+      # TypeScript's nightlies (7.2.0-dev.<date>, npm tag `next`) rank above
+      # 7.1.1-rc, the pinned release, and above 7.2.0-beta but below 7.2.0-rc.
+      # Follow the beta, RC and stable releases only. Move the range along with
+      # the next pre-release.
       - dependency-name: typescript
-        versions: [">7.1.0-beta <7.1.0-rc"]
+        versions: [">7.2.0-beta <7.2.0-rc"]
     groups:
       non-major:
         update-types: [minor, patch]
