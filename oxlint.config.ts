@@ -72,7 +72,6 @@ export default defineConfig({
     "unicorn/prefer-string-replace-all": "off",
     "unicorn/prefer-string-raw": "off",
     "unicorn/prefer-import-meta-properties": "off",
-    "unicorn/prefer-top-level-await": "off",
     "typescript/no-non-null-assertion": "off",
     "typescript/use-unknown-in-catch-callback-variable": "off",
   },
