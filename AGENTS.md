@@ -131,9 +131,9 @@ Joe writes every post himself. On posts, Amp copy-edits and comments; it does no
 ## Type checking
 
 - `task typecheck` runs `astro sync` (which writes the gitignored `.astro/` types), then `tsc` and `tsrs` with `-p tsconfig.check.json --runExternalCode`.
-- `typescript` is pinned to `7.1.1-rc`, exactly. TypeScript 7.1 type-checks `.astro` files through the content mapper `@astrojs/ts-content-mapper`, which `tsconfig.check.json` names; `astro check` does not run on TypeScript 7. `--runExternalCode` lets tsc run the mapper from `node_modules`.
+- `typescript` is pinned to `7.1.2`, exactly. TypeScript 7.1 type-checks `.astro` files through the content mapper `@astrojs/ts-content-mapper`, which `tsconfig.check.json` names; `astro check` does not run on TypeScript 7. `--runExternalCode` lets tsc run the mapper from `node_modules`.
 - The mapper is only in `tsconfig.check.json`, not `tsconfig.json`: oxlint's type-aware backend (tsrs-lint) has no `--runExternalCode` and rejects a tsconfig that names a mapper.
-- tsrs is the Rust port of tsc. Both must pass until tsrs is stable; its version matches TypeScript's major and minor (`7.1.0-rc.N`), and `tsrs --version` names the TypeScript release it ports (now `7.1.1-rc`).
+- tsrs is the Rust port of tsc. Both must pass until tsrs is stable; its version matches TypeScript's major and minor (`7.1.0`), and `tsrs --version` names the TypeScript release it ports (now `7.1.2`).
 
 ## Lint rules
 
