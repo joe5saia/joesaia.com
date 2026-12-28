@@ -21,6 +21,9 @@ export default defineConfig({
   ],
   rules: {
     ...cloudflare.rules,
+    // The preset turns no-console off from 0.4.0. Keep it on here; the overrides
+    // below exempt the files where printing is the output.
+    "no-console": "error",
 
     "astro/no-exports-from-components": "error",
     "astro/no-prerender-export-outside-pages": "error",
