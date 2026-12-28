@@ -26,18 +26,18 @@
     "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c82",
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.2",
-    "effect": "4.2.1",
+    "astro": "^7.5.3",
+    "effect": "4.2.2",
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {
     "@astrojs/compiler-rs": "0.6.0",
     "@astrojs/ts-content-mapper": "0.2.1",
-    "@cloudflare/oxlint-config": "0.3.0",
-    "oxfmt": "0.83.0",
-    "oxlint": "1.98.0",
+    "@cloudflare/oxlint-config": "0.4.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
     "tsrs": "7.1.0",
     "typescript": "7.1.2",
-    "wrangler": "^4.176.0"
+    "wrangler": "^4.177.0"
   }
 }
